@@ -7,13 +7,14 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
 
-// 2. CORS - добавляем оба возможных порта
+// 2. CORS - добавляем порт Докера (3000)
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowReactApp",
-        policy => policy.WithOrigins("https://localhost:62319", "http://localhost:5173")
+        policy => policy.WithOrigins("http://localhost:3000", "http://localhost:5173", "https://localhost:62319")
                         .AllowAnyMethod()
-                        .AllowAnyHeader());
+                        .AllowAnyHeader()
+                        .AllowCredentials()); // Важно для передачи кук/токенов, если понадобятся
 });
 
 builder.Services.AddControllers();
@@ -28,16 +29,37 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
 }
 
-app.UseHttpsRedirection();
+// Включаем редирект на HTTPS ТОЛЬКО если мы не в Докере (проверяем по переменной окружения)
+if (Environment.GetEnvironmentVariable("DOTNET_RUNNING_IN_CONTAINER") != "true")
+{
+    app.UseHttpsRedirection();
+}
 
 // ПОРЯДОК ВАЖЕН:
-app.UseRouting(); // Сначала роутинг
+app.UseRouting();
 
-app.UseCors("AllowReactApp"); // Потом CORS строго с именем политики
+app.UseCors("AllowReactApp"); // Теперь пустит фронтенд с порта 3000
 
-app.UseAuthentication(); //  JWT
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();
+
+
+// Автоматический накат миграций при старте контейнера
+using (var scope = app.Services.CreateScope())
+{
+    var services = scope.ServiceProvider;
+    try
+    {
+        var context = services.GetRequiredService<ApplicationDbContext>();
+        context.Database.Migrate(); // Сама создаст базу и применит твой DbSeeder
+        Console.WriteLine("--> База данных Albiflora успешно инициализирована и заполнена!");
+    }
+    catch (Exception ex)
+    {
+        Console.WriteLine($"--> Ошибка инициализации базы: {ex.Message}");
+    }
+}
 
 app.Run();

@@ -1,38 +1,44 @@
-﻿version: '3.8'
-
-services:
-  db:
-    image: postgres:15-alpine
-    container_name: albiflora-db
-    environment:
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: nooboq0807
-      POSTGRES_DB: albiflora_db
-    ports:
-      - "5432:5432" # Пробрасываем порт наружу, чтобы ты могла зайти в базу через pgAdmin с Windows
-    volumes:
-      - pgdata:/var/lib/postgresql/data
-
-  backend:
+﻿services:
+  albiflora-api:
+    image: albiflora-api
+    container_name: albiflora-backend
     build:
-      context: ./Albiflora.API
-      dockerfile: Dockerfile
+      context: .
+      dockerfile: Albiflora.API/Dockerfile
     ports:
-      - "7199:8080"
-    volumes:
-      - backend-uploads:/app/wwwroot/uploads
+      - "5000:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=http://+:8080
+      - DOTNET_RUNNING_IN_CONTAINER=true
+      # Переопределяем строку подключения на контейнер с базой данных
+      - ConnectionStrings__DefaultConnection=Host=albiflora-db;Port=5432;Database=albiflora;Username=postgres;Password=nooboq0807
     depends_on:
-      - db # Бэкенд будет ждать запуска базы
+      - albiflora-db
 
-  frontend:
+  albiflora-frontend:
+    image: albiflora-frontend
+    container_name: albiflora-client
     build:
       context: ./Albiflora.Frontend/albiflora.frontend.client
       dockerfile: Dockerfile
     ports:
       - "3000:80"
     depends_on:
-      - backend
+      - albiflora-api
+
+  # Контейнер для PostgreSQL
+  albiflora-db:
+    image: postgres:15-alpine
+    container_name: albiflora-postgres
+    ports:
+      - "5432:5432" # Пробрасываем порт наружу, чтобы ты могла зайти в базу через pgAdmin
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=nooboq0807
+      - POSTGRES_DB=albiflora
+    volumes:
+      - albiflora-db-data:/var/lib/postgresql/data
 
 volumes:
-  backend-uploads:
-  pgdata: # Сохраняем данные базы на диске, чтобы они не стирались при перезапуске
+  albiflora-db-data:

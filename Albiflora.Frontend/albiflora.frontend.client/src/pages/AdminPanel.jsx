@@ -3,7 +3,7 @@ import '../styles/Admin.css';
 import Navbar from '../components/Navbar';
 import { YMaps, Map, Placemark, SearchControl } from '@pbe/react-yandex-maps';
 
-const API_BASE_URL = 'https://localhost:7199/api';
+const API_BASE_URL = 'http://localhost:5000/api';
 const YANDEX_MAPS_API_KEY = '5c06d69a-dc4b-4ddb-94d9-f7f4b747bc9f';
 
 const AdminPanel = () => {

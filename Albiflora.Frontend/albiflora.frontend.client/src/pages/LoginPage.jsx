@@ -4,7 +4,7 @@ import '../styles/Auth.css';
 import { useAuth } from '../context/AuthContext';
 
 // 1. Выносим адрес API в константу
-const API_BASE_URL = 'https://localhost:7199/api';
+const API_BASE_URL = 'http://localhost:5000/api';
 
 const LoginPage = () => {
     const [email, setEmail] = useState('');

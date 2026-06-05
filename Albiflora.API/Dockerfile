@@ -1,20 +1,27 @@
-FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build-env
+FROM mcr.microsoft.com/dotnet/aspnet:8.0 AS base
+USER app
 WORKDIR /app
-
-# Копируем csproj и восстанавливаем зависимости
-COPY *.csproj ./
-RUN dotnet restore
-
-# Копируем остальной код и собираем релизную версию
-COPY . ./
-RUN dotnet publish -c Release -o out
-
-# Запуск готового приложения
-FROM mcr.microsoft.com/dotnet/aspnet:8.0
-WORKDIR /app
-COPY --from=build-env /app/out .
-
 EXPOSE 8080
-ENV ASPNETCORE_URLS=http://+:8080
+EXPOSE 8081
 
+FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
+ARG BUILD_CONFIGURATION=Release
+WORKDIR /src
+
+# Копируем файл проекта из подпапки Albiflora.API
+COPY ["Albiflora.API/Albiflora.API.csproj", "Albiflora.API/"]
+RUN dotnet restore "./Albiflora.API/Albiflora.API.csproj"
+
+# Копируем все остальные файлы и собираем проект
+COPY . .
+WORKDIR "/src/Albiflora.API"
+RUN dotnet build "./Albiflora.API.csproj" -c $BUILD_CONFIGURATION -o /app/build
+
+FROM build AS publish
+ARG BUILD_CONFIGURATION=Release
+RUN dotnet publish "./Albiflora.API.csproj" -c $BUILD_CONFIGURATION -o /app/publish /p:UseAppHost=false
+
+FROM base AS final
+WORKDIR /app
+COPY --from=publish /app/publish .
 ENTRYPOINT ["dotnet", "Albiflora.API.dll"]
