@@ -5,17 +5,22 @@ import { useAuth } from '../context/AuthContext';
 const ProtectedRoute = ({ children, allowedRoles }) => {
     const { user } = useAuth();
 
-    // 1. Если не залогинен — на вход
     if (!user) return <Navigate to="/login" replace />;
 
-    // 2. Если роли не совпадают — на витрину
-    // Добавляем проверку: если allowedRoles передан, проверяем вхождение в него роли юзера
-    if (allowedRoles && !allowedRoles.includes(user.role)) {
-        console.warn(`Доступ запрещен для роли: ${user.role}`);
+    // 1. Приводим роль пользователя к нижнему регистру (используем ?. на случай, если роли нет)
+    const userRole = user.role?.toLowerCase();
+
+    // 2. Приводим весь массив разрешенных ролей к нижнему регистру
+    const normalizedAllowedRoles = allowedRoles?.map(role => role.toLowerCase());
+
+    // 3. Сравниваем
+    if (allowedRoles && !normalizedAllowedRoles.includes(userRole)) {
+        console.warn(`Доступ запрещен для роли: ${user.role}. Ожидались: ${allowedRoles.join(', ')}`);
         return <Navigate to="/showcase" replace />;
     }
 
     return children;
 };
+
 
 export default ProtectedRoute;

@@ -13,7 +13,8 @@
     "@pbe/react-yandex-maps": "^1.2.5",
     "react": "^19.2.5",
     "react-dom": "^19.2.5",
-    "react-router-dom": "^7.14.2"
+    "react-router-dom": "^7.14.2",
+    "sweetalert2": "^11.26.25"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^4.3.4",

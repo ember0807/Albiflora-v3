@@ -22,7 +22,7 @@ namespace Albiflora.API.Controllers
             _config = config;
         }
 
-        // 1. МЕТОД РЕГИСТРАЦИИ (Добавили дефолтные значения тарифа)
+        // 1. МЕТОД РЕГИСТРАЦИИ
         [HttpPost("register")]
         public async Task<IActionResult> Register([FromBody] RegisterRequest request)
         {
@@ -62,10 +62,11 @@ namespace Albiflora.API.Controllers
 
             var token = GenerateJwtToken(user);
 
-            // Возвращаем все данные, которые теперь ждет AdminPanel.jsx в localStorage
+            // Возвращаем все данные, которые теперь ждет админка
             return Ok(new
             {
                 token = token,
+                email = user.Email,
                 role = user.Role,
                 shopId = user.ShopId,
                 tariffPlan = user.TariffPlan,                     // Отдаем тариф (0 или 1)

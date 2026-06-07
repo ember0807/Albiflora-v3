@@ -1,12 +1,13 @@
 import React, { useState, useEffect, startTransition, useRef } from 'react';
 import '../styles/Admin.css';
+import { useNavigate } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import { YMaps, Map, Placemark, SearchControl } from '@pbe/react-yandex-maps';
-
-const API_BASE_URL = 'http://localhost:5000/api';
+import { API_BASE_URL } from '../config';
 const YANDEX_MAPS_API_KEY = '5c06d69a-dc4b-4ddb-94d9-f7f4b747bc9f';
 
 const AdminPanel = () => {
+    const navigate = useNavigate();
     const [users, setUsers] = useState([]);
     const [shops, setShops] = useState([]);
     const [loading, setLoading] = useState(true);
@@ -14,7 +15,7 @@ const AdminPanel = () => {
     const createSearchRef = useRef(null);
     const relocateSearchRef = useRef(null);
 
-    // НОВЫЕ СОСТОЯНИЯ ДЛЯ ФИЛЬТРАЦИИ И СОРТИРОВКИ КАДРОВ
+    // СОСТОЯНИЯ ДЛЯ ФИЛЬТРАЦИИ И СОРТИРОВКИ КАДРОВ
     const [searchTerm, setSearchTerm] = useState('');
     const [sortBy, setSortBy] = useState('email');
 
@@ -279,15 +280,20 @@ const AdminPanel = () => {
                     <div className="limit-info-badge">
                         Точки в сети: <strong>{shops.length} / {maxShopsLimit}</strong>
                     </div>
+
+                    {/* Теперь кнопка кликабельна всегда: либо открывает модалку, либо уводит на оплату */}
                     <button
                         className={`btn-add-shop ${isLimitReached ? 'disabled' : ''}`}
                         onClick={() => {
-                            setMapCenter([47.222078, 39.720358]);
-                            setIsShopModalOpen(true);
+                            if (isLimitReached) {
+                                navigate('/subscription'); // Перенаправляем при клике на лимит
+                            } else {
+                                setMapCenter([47.222078, 39.720358]);
+                                setIsShopModalOpen(true);
+                            }
                         }}
-                        disabled={isLimitReached}
                     >
-                        {isLimitReached ? "🔒 Лимит исчерпан" : "🏪 + Открыть новую точку"}
+                        {isLimitReached ? "🔒 Лимит исчерпан (Повысить тариф)" : "🏪 + Открыть новую точку"}
                     </button>
                 </header>
 
@@ -442,16 +448,33 @@ const AdminPanel = () => {
             {isPaywallOpen && (
                 <div className="modal-overlay">
                     <div className="modal-content vip-paywall">
-                        <h3>👑 Стратегический ИИ-Ассистент Albiflora</h3>
-                        <p className="vip-description">Доступно исключительно владельцам сетей в рамках премиум-пакета.</p>
-                        <div className="vip-price-tag">10 000 ₽ <span>/ месяц</span></div>
+                        <h3>👑 Премиум функции Albiflora</h3>
+                        <p className="vip-description">
+                            Умные ИИ-прогнозы и управление сетью магазинов доступны в расширенных тарифных планах.
+                        </p>
+                        {/* Меняем ценник на стартовый, так как тарифа теперь два */}
+                        <div className="vip-price-tag">от 10 000 ₽ <span>/ месяц</span></div>
+
                         <div className="modal-actions">
                             <button type="button" className="btn-cancel" onClick={() => setIsPaywallOpen(false)}>Позже</button>
-                            <button type="button" className="btn-upgrade-vip" onClick={() => { alert("Платежный шлюз..."); setIsPaywallOpen(false); }}>Активировать</button>
+
+                            {/* ГЛАВНОЕ ИЗМЕНЕНИЕ ТУТ: Перенаправляем на страницу подписок */}
+                            <button
+                                type="button"
+                                className="btn-upgrade-vip"
+                                onClick={() => {
+                                    navigate('/subscription'); // Уводим на новую страницу
+                                    setIsPaywallOpen(false);   // Закрываем модалку
+                                }}
+                            >
+                                Выбрать тариф
+                            </button>
                         </div>
                     </div>
                 </div>
             )}
+
+
 
             {/* ОКНО СОЗДАНИЯ МАГАЗИНА */}
             {isShopModalOpen && (
@@ -490,7 +513,7 @@ const AdminPanel = () => {
 
                             <div className="form-group checkbox-group">
                                 <label className="switch-label">
-                                    <input type="checkbox" checked={newShop.isOwned} onChange={e => setNewShop({ ...newShop, isOwned: e.checked })} />
+                                    <input type="checkbox" checked={newShop.isOwned} onChange={e => setNewShop({ ...newShop, isOwned: e.target.checked })} />
                                     Помещение находится в собственности
                                 </label>
                             </div>

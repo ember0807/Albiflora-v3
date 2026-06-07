@@ -1,4 +1,7 @@
-﻿services:
+﻿version: '3.8'
+
+services:
+  # Бэкенд (ASP.NET Core API)
   albiflora-api:
     image: albiflora-api
     container_name: albiflora-backend
@@ -11,33 +14,46 @@
       - ASPNETCORE_ENVIRONMENT=Development
       - ASPNETCORE_URLS=http://+:8080
       - DOTNET_RUNNING_IN_CONTAINER=true
-      # Переопределяем строку подключения на контейнер с базой данных
+      # Подключение к БД через имя сервиса в Docker-сети
       - ConnectionStrings__DefaultConnection=Host=albiflora-db;Port=5432;Database=albiflora;Username=postgres;Password=nooboq0807
+    volumes:
+      # Магия №1: прокидываем папку с фото из проекта в контейнер.
+      # Теперь всё, что API сохранит в /app/wwwroot/uploads,
+      # будет физически лежать в папке ./uploads на твоем компьютере.
+      - ./uploads:/app/wwwroot/uploads
     depends_on:
       - albiflora-db
 
+  # Фронтенд (React + Vite)
   albiflora-frontend:
-    image: albiflora-frontend
+    image: albiflora-frontend-dev
     container_name: albiflora-client
     build:
       context: ./Albiflora.Frontend/albiflora.frontend.client
       dockerfile: Dockerfile
+      target: development
     ports:
-      - "3000:80"
+      - "3000:3000"
+    volumes:
+      # Магия №2: связываем папку с кодом, чтобы изменения в файлах сразу видели в контейнере
+      - ./Albiflora.Frontend/albiflora.frontend.client:/app
+      # Магия №3: защищаем node_modules от перезаписи хостовой системой
+      - /app/node_modules
     depends_on:
       - albiflora-api
 
-  # Контейнер для PostgreSQL
+  # База данных PostgreSQL
   albiflora-db:
     image: postgres:15-alpine
     container_name: albiflora-postgres
     ports:
-      - "5432:5432" # Пробрасываем порт наружу, чтобы ты могла зайти в базу через pgAdmin
+      - "5432:5432"
     environment:
       - POSTGRES_USER=postgres
       - POSTGRES_PASSWORD=nooboq0807
       - POSTGRES_DB=albiflora
     volumes:
+      # Магия №4: сохраняем данные БД на диск, чтобы они не пропадали после удаления контейнера
       - albiflora-db-data:/var/lib/postgresql/data
 
 volumes:

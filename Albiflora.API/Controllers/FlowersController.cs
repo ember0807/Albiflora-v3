@@ -11,7 +11,6 @@ public class FlowersController : ControllerBase
     public FlowersController(ApplicationDbContext context) => _context = context;
 
     // 1. Получить цветы КОНКРЕТНОГО магазина
-    // Будет вызываться как: api/Flowers/shop/3
     [HttpGet("shop/{shopId}")]
     public async Task<ActionResult<IEnumerable<Flower>>> GetFlowersByShop(int shopId)
     {
@@ -22,14 +21,12 @@ public class FlowersController : ControllerBase
         return Ok(flowers);
     }
 
-    // 2. Универсальный метод добавления
+    // 2. метод добавления
     [HttpPost]
     public async Task<ActionResult<Flower>> AddFlower([FromBody] Flower flower)
     {
         if (flower == null) return BadRequest("Данные цветка не заполнены");
 
-        // УБРАЛИ flower.ShopId = 3; 
-        // Теперь ShopId берется из того, что прислал фронтенд в JSON
 
         _context.Flowers.Add(flower);
         await _context.SaveChangesAsync();
@@ -37,7 +34,7 @@ public class FlowersController : ControllerBase
         return Ok(flower);
     }
 
-    // Оставляем общий метод, если он нужен для админки всей сети
+    // Оставляем общий метод, если он нужен для админки всей сети  ???
     [HttpGet]
     public async Task<IActionResult> GetAllFlowers()
     {

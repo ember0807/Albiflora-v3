@@ -1,4 +1,5 @@
 ﻿using Albiflora.API.Data;
+using Albiflora.API.DTOs;
 using Albiflora.API.Entities;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -54,7 +55,7 @@ namespace Albiflora.API.Controllers
                 var totalDays = (item.ExpiryDate - item.ArrivalDate).TotalDays;
                 var daysLeft = (item.ExpiryDate - DateTime.UtcNow).TotalDays;
 
-                // Расчет риска (от 0 до 1)
+                // Расчет риска (от 0 до 1) ???
                 double riskPercent = 1.0 - (daysLeft / (totalDays > 0 ? totalDays : 1));
                 riskPercent = Math.Clamp(riskPercent, 0, 1);
 
@@ -74,41 +75,52 @@ namespace Albiflora.API.Controllers
 
         // 3. Добавление новой позиции на склад
         [HttpPost]
-        public async Task<ActionResult<InventoryItem>> AddInventoryItem([FromBody] InventoryItem item)
+        public async Task<ActionResult<InventoryItem>> AddInventoryItem([FromBody] InventorySupplyDto dto)
         {
-            if (item == null) return BadRequest("Данные не получены");
+            if (dto == null) return BadRequest("Данные не получены");
 
-            // 1. Пытаемся найти существующий цветок в справочнике
-            var existingFlower = await _context.Flowers
-                .FirstOrDefaultAsync(f => f.Name == item.Flower.Name && f.Variety == item.Flower.Variety);
-
-            int shelfLife;
-
-            if (existingFlower != null)
+            // 1. Создаем объект InventoryItem (сущность для БД) на основе DTO
+            var newItem = new InventoryItem
             {
-                item.FlowerId = existingFlower.Id;
-                shelfLife = existingFlower.ShelfLifeDays;
-                item.Flower = null; // Обнуляем объект, чтобы EF не пытался создать дубликат в таблице Flowers
+                ShopId = dto.ShopId,
+                Quantity = dto.Quantity,
+                PurchasePrice = dto.PurchasePrice,
+                SalePrice = dto.SalePrice,
+                ArrivalDate = DateTime.UtcNow
+            };
+
+            // 2. Логика поиска цветка
+            Flower flower;
+            if (dto.FlowerId.HasValue)
+            {
+                // Если ID передан, ищем в БД
+                flower = await _context.Flowers.FindAsync(dto.FlowerId.Value);
+                if (flower == null) return NotFound("Цветок с таким ID не найден");
             }
             else
             {
-                // Если цветок новый, используем его ShelfLifeDays или 7 по умолчанию
-                shelfLife = item.Flower?.ShelfLifeDays ?? 7;
+                // Иначе ищем по имени/сорту
+                flower = await _context.Flowers
+                    .FirstOrDefaultAsync(f => f.Name.ToLower() == dto.FlowerName.ToLower()
+                                           && f.Variety.ToLower() == dto.Variety.ToLower());
+
+                // Если не нашли — создаем новый
+                if (flower == null)
+                {
+                    flower = new Flower { Name = dto.FlowerName, Variety = dto.Variety, ShelfLifeDays = 7, ShopId = dto.ShopId };
+                    _context.Flowers.Add(flower);
+                    await _context.SaveChangesAsync(); // Сохраняем, чтобы получить ID
+                }
             }
 
-            // 2. Установка дат
-            if (item.ArrivalDate == default) item.ArrivalDate = DateTime.UtcNow;
-            item.ExpiryDate = item.ArrivalDate.AddDays(shelfLife);
+            // 3. Привязываем цветок к позиции
+            newItem.FlowerId = flower.Id;
+            newItem.ExpiryDate = newItem.ArrivalDate.AddDays(flower.ShelfLifeDays);
 
-            _context.Inventory.Add(item);
+            _context.Inventory.Add(newItem);
             await _context.SaveChangesAsync();
 
-            // Возвращаем объект с загруженными данными о цветке
-            var result = await _context.Inventory
-                .Include(i => i.Flower)
-                .FirstOrDefaultAsync(i => i.Id == item.Id);
-
-            return Ok(result);
+            return Ok(newItem);
         }
 
         // 4. Продажа товара
@@ -152,6 +164,34 @@ namespace Albiflora.API.Controllers
             }
         }
 
-        
+        // 5. Списание товара
+        [HttpPost("write-off/{id}")]
+        public async Task<IActionResult> WriteOffInventoryItem(int id, [FromBody] int quantity)
+        {
+            if (quantity <= 0) return BadRequest("Количество должно быть больше 0");
+
+            var item = await _context.Inventory.FirstOrDefaultAsync(x => x.Id == id);
+
+            if (item == null) return NotFound("Товар не найден");
+            if (item.Quantity < quantity) return BadRequest("Недостаточно товара на складе");
+
+            item.Quantity -= quantity;
+
+            // Создаем запись о транзакции, чтобы списание было видно в истории
+            var transactionRecord = new Transaction
+            {
+                InventoryItemId = id,
+                ShopId = item.ShopId,
+                Quantity = quantity,
+                TotalPrice = 0, // Списание не приносит выручки
+                Date = DateTime.UtcNow,
+                Type = "WriteOff" // Тип транзакции для отчетов
+            };
+
+            _context.Transactions.Add(transactionRecord);
+            await _context.SaveChangesAsync();
+
+            return Ok(new { newQuantity = item.Quantity, message = "Списание успешно зафиксировано" });
+        }
     }
 }

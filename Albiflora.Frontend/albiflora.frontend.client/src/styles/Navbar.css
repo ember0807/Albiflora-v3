@@ -1,0 +1,110 @@
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    background-color: #ffffff;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #ff69b4; /* Нежно-розовый цвет для лого */
+    cursor: pointer;
+}
+
+.nav-buttons {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+/* Общий стиль для кнопок навигации */
+.btn-nav-item,
+.btn-nav-admin,
+.btn-login,
+.btn-register,
+.btn-logout {
+    padding: 8px 16px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    font-size: 14px;
+}
+
+.btn-nav-item {
+    background-color: #f8f9fa;
+    color: #333;
+}
+
+    .btn-nav-item:hover {
+        background-color: #e2e6ea;
+    }
+
+.btn-nav-admin {
+    background-color: #f8f9fa;
+    color: #333;
+}
+
+    .btn-nav-admin:hover {
+        background-color: #e2e6ea;
+    }
+
+.btn-login {
+    background-color: transparent;
+    border: 1px solid #ff69b4;
+    color: #ff69b4;
+}
+
+    .btn-login:hover {
+        background-color: #ff69b4;
+        color: white;
+    }
+
+.btn-register {
+    background-color: #ff69b4;
+    color: white;
+}
+
+    .btn-register:hover {
+        background-color: #ff1493;
+    }
+
+.btn-logout {
+    background-color: #ff7675;
+    color: #5b4bc4;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600; /* Сделаем шрифт чуть жирнее для читаемости */
+    transition: all 0.3s ease;
+}
+
+    .btn-logout:hover {
+        background-color: #d63031;
+        color: #ffffff; /* При наведении текст остается белым */
+        box-shadow: 0 4px 8px rgba(0,0,0,0.2); /* Добавим легкую тень при наведении */
+    }
+
+
+.logo {
+    display: flex; /* Чтобы логотип был гибким */
+    align-items: center; /* Центрируем по вертикали */
+    flex-shrink: 0; /* ЭТО ВАЖНО: не даем сжиматься */
+    cursor: pointer;
+}
+
+.navbar-logo-img {
+    width: 200px; /* Увеличь значение здесь */
+    height: 80px; /* Увеличь значение здесь */
+    object-fit: fill; /* ВАЖНО: именно FILL растягивает картинку, а не вписывает ее */
+    display: block;
+}
+

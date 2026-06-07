@@ -2,9 +2,8 @@
 import { useNavigate } from 'react-router-dom';
 import '../styles/Auth.css';
 import { useAuth } from '../context/AuthContext';
+import { API_BASE_URL } from '../config';
 
-// 1. Выносим адрес API в константу
-const API_BASE_URL = 'http://localhost:5000/api';
 
 const LoginPage = () => {
     const [email, setEmail] = useState('');
@@ -15,7 +14,6 @@ const LoginPage = () => {
     const handleLogin = async (e) => {
         e.preventDefault();
         try {
-            // Используем API_BASE_URL вместо прямого текста
             const response = await fetch(`${API_BASE_URL}/Auth/login`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
@@ -25,37 +23,32 @@ const LoginPage = () => {
             if (response.ok) {
                 const data = await response.json();
 
-                // 1. Сохраняем shopId в localStorage ПЕРЕД переходом
-                if (data.shopId) {
-                    localStorage.setItem('shopId', data.shopId);
-                } else {
-                    localStorage.removeItem('shopId'); // Очищаем старый, если зашел юзер без магазина
-                }
+                // СОБИРАЕМ ОБЪЕКТ ПОЛЬЗОВАТЕЛЯ
+                const userData = {
+                    token: data.token,
+                    role: data.role,
+                    shopId: data.shopId,
+                    tariffPlan: data.tariffPlan,
+                    isSubscriptionActive: data.isSubscriptionActive
+                };
 
-                // 2. ВАЖНО: Сохраняем данные тарифа и подписки для Панели Директора
-                localStorage.setItem('tariffPlan', data.tariffPlan ?? 0);
-                localStorage.setItem('isSubscriptionActive', data.isSubscriptionActive ?? false);
+                // ПЕРЕДАЕМ В КОНТЕКСТ ОДНИМ ОБЪЕКТОМ
+                login(userData);
 
-                login(data.token, data.role);
-
-                // 3. Перенаправляем в зависимости от роли
+                // Перенаправляем в зависимости от роли
                 if (data.role === 'Admin') {
-                    // Директора сразу отправляем рулить сетью в админку
                     navigate('/admin');
                 } else if (data.role === 'Florist') {
-                    // Флориста отправляем на склад / к букетам
                     navigate('/florist');
                 } else {
-                    // Обычного клиента — на витрину магазина
                     navigate('/showcase');
                 }
             } else {
                 alert("Неверный логин или пароль");
             }
-
         } catch (err) {
             console.error("Ошибка авторизации:", err);
-            alert("Сервер недоступен. Проверьте запуск бэкенда.");
+            alert("Сервер недоступен.");
         }
     };
 

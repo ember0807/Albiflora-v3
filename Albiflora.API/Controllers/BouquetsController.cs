@@ -1,80 +1,105 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using System.Text.Json;
+using Albiflora.API.Data;
+using Albiflora.API.Entities;
+using Albiflora.API.DTOs;
 
-namespace Albiflora.Backend.Controllers
+namespace Albiflora.API.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
     public class BouquetsController : ControllerBase
     {
+        private readonly ApplicationDbContext _context;
         private readonly IWebHostEnvironment _env;
 
-        // Статический список для хранения букетов в памяти сервера (пока не подключена БД)
-        private static readonly List<object> CustomBouquets = new List<object>();
-
-        public BouquetsController(IWebHostEnvironment env)
+        public BouquetsController(ApplicationDbContext context, IWebHostEnvironment env)
         {
+            _context = context;
             _env = env;
         }
 
-        // 1. GET: api/Bouquets — Отдает встроенные и добавленные букеты
+        // 1. GET: Получение всех букетов из БД
         [HttpGet]
-        public IActionResult GetBouquets()
+        public async Task<IActionResult> GetBouquets()
         {
-            
-            var defaultBouquets = new List<object>
-            {
-                new { id = 101, name = "Весенний нектар", category = "Нежные", price = 2500, composition = "Розовая кустовая роза, белые тюльпаны, эвкалипт", isAvailable = true, url = "https://images.unsplash.com/photo-1520763185298-1b434c919102?q=80&w=500" },
-                new { id = 102, name = "Ростовская роза", category = "Классика", price = 3800, composition = "15 премиальных роз Эквадор, фирменная крафт-упаковка", isAvailable = true, url = "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=500" },
-                new { id = 103, name = "Пионовое облако", category = "Премиум", price = 5200, composition = "7 неоновых пионов, белая гортензия, ленты", isAvailable = true, url = "https://images.unsplash.com/photo-1561181286-d3fee7d55364?q=80&w=500" },
-                new { id = 104, name = "Лавандовый рассвет", category = "Авторские", price = 2900, composition = "Маттиола лавандовая, кустовая гвоздика, оксипеталум", isAvailable = true, url = "https://images.unsplash.com/photo-1567427017947-545c5f8d16ad?q=80&w=500" }
-            };
-
-            var allBouquets = new List<object>();
-            allBouquets.AddRange(CustomBouquets);
-            allBouquets.AddRange(defaultBouquets);
-
-            return Ok(allBouquets);
+            var bouquets = await _context.Bouquets.ToListAsync();
+            return Ok(bouquets);
         }
 
-        // 2. POST: api/Bouquets/upload — Принимает новый букет, сохраняет фото и добавляет в список
+        // 2. POST: Создание букета + списание остатков (Транзакция)
         [HttpPost("upload")]
         [Consumes("multipart/form-data")]
         public async Task<IActionResult> CreateBouquet(
-            [FromForm] string name,
-            [FromForm] decimal price,
-            IFormFile photo)
+    [FromForm] string name,
+    [FromForm] decimal price,
+    [FromForm] int shopId,
+    [FromForm] string ingredientsJson,
+    IFormFile photo)
         {
-            if (photo == null || photo.Length == 0) return BadRequest("Фото обязательно");
+            if (photo == null) return BadRequest("Фото обязательно");
 
+            // 1. Сохранение фото 
             string uploadsFolder = Path.Combine(_env.ContentRootPath, "wwwroot", "uploads");
             if (!Directory.Exists(uploadsFolder)) Directory.CreateDirectory(uploadsFolder);
-
             string uniqueFileName = Guid.NewGuid().ToString() + "_" + Path.GetFileName(photo.FileName);
-
-
             string filePath = Path.Combine(uploadsFolder, uniqueFileName);
+            using (var fileStream = new FileStream(filePath, FileMode.Create)) { await photo.CopyToAsync(fileStream); }
+            string fileUrl = $"/uploads/{uniqueFileName}";
 
-            using (var fileStream = new FileStream(filePath, FileMode.Create))
+            // 2. Десериализация
+            var ingredients = JsonSerializer.Deserialize<List<IngredientDto>>(ingredientsJson);
+
+            // 3. Создаем букет
+            var bouquet = new Bouquet
             {
-                await photo.CopyToAsync(fileStream);
+                ShopId = shopId,
+                Name = name,
+                Price = price,
+                PhotoUrl = fileUrl,
+                CreatedAt = DateTime.UtcNow
+            };
+
+            _context.Bouquets.Add(bouquet);
+            await _context.SaveChangesAsync();
+
+            // 4. Просто сохраняем состав букета для истории
+            foreach (var ing in ingredients)
+            {
+                // ПРОВЕРКА: Существует ли такой товар на складе?
+                var exists = await _context.Inventory.AnyAsync(i => i.Id == ing.InventoryItemId);
+
+                if (exists)
+                {
+                    _context.BouquetItems.Add(new BouquetItem
+                    {
+                        BouquetId = bouquet.Id,
+                        InventoryItemId = ing.InventoryItemId,
+                        Quantity = ing.Quantity
+                    });
+                }
+                else
+                {
+                    // Если ID не найден, просто пропускаем его или логируем ошибку
+                    Console.WriteLine($"Товар с ID {ing.InventoryItemId} не найден, пропуск.");
+                }
             }
 
-            // Формируем полный URL до картинки
-            string fileUrl = $"https://localhost:7199/uploads/{uniqueFileName}";
+            await _context.SaveChangesAsync();
+            return Ok(new { success = true });
+        }
+        //удаление букета
+        [HttpDelete("{id}")]
+        public async Task<IActionResult> DeleteBouquet(int id)
+        {
+            var bouquet = await _context.Bouquets.FindAsync(id);
+            if (bouquet == null) return NotFound();
 
-            // Добавляем букет в начало списка, чтобы он был первым на витрине
-            CustomBouquets.Insert(0, new 
-            {
-                id = CustomBouquets.Count + 1,
-                name = name,
-                category = "Классика",
-                price = price,
-                composition = "Свежесобранный дизайнерский букет от флориста",
-                isAvailable = true,
-                url = fileUrl
-            });
-
-            return Ok(new { success = true, filePath = fileUrl });
+            _context.Bouquets.Remove(bouquet);
+            await _context.SaveChangesAsync();
+            return Ok();
         }
     }
+
 }

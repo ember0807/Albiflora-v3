@@ -3,29 +3,41 @@
 const AuthContext = createContext(null);
 
 export const AuthProvider = ({ children }) => {
+    // Инициализация пользователя
     const [user, setUser] = useState(() => {
+        const savedUser = localStorage.getItem('user');
         const token = localStorage.getItem('token');
-        const role = localStorage.getItem('userRole');
-        return (token && role) ? { token, role } : null;
+        return savedUser && token ? JSON.parse(savedUser) : null;
     });
 
-    const login = (token, role, shopId) => {
-        localStorage.setItem('token', token);
-        localStorage.setItem('userRole', role);
-        localStorage.setItem('shopId', shopId); // Сохраняем "свой" магазин
-        setUser({ token, role, shopId });
+    // Добавляем состояние активного магазина
+    const [activeShopId, setActiveShopId] = useState(() => {
+        return localStorage.getItem('shopId') || '1';
+    });
+
+    const login = (userData) => {
+        localStorage.setItem('user', JSON.stringify(userData));
+        setUser(userData);
     };
 
     const logout = () => {
         localStorage.clear();
         setUser(null);
+        setActiveShopId('1');
+    };
+
+    // Добавляем функцию смены магазина
+    const changeShop = (id) => {
+        setActiveShopId(id.toString());
+        localStorage.setItem('shopId', id.toString());
     };
 
     return (
-        <AuthContext.Provider value={{ user, login, logout }}>
+        // Передаем всё необходимое в value
+        <AuthContext.Provider value={{ user, login, logout, activeShopId, changeShop }}>
             {children}
         </AuthContext.Provider>
     );
 };
 
-export const useAuth = () => useContext(AuthContext); 
+export const useAuth = () => useContext(AuthContext);

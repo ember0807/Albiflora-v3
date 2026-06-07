@@ -7,7 +7,6 @@ namespace Albiflora.API.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]
-    // В будущем сюда можно добавить [Authorize(Roles = "Admin")]
     public class AdminController : ControllerBase
     {
         private readonly ApplicationDbContext _context;
@@ -92,7 +91,7 @@ namespace Albiflora.API.Controllers
             }
         }
 
-        // 4. Получение реальной премиум-аналитики магазина для VIP-тарифа
+        // 4. Получение премиум-аналитики магазина для VIP-тарифа
         [HttpGet("shops/{shopId}/analytics")]
         public async Task<IActionResult> GetShopAnalytics(int shopId)
         {
@@ -109,9 +108,7 @@ namespace Albiflora.API.Controllers
             // Вычисляем дату начала текущего месяца, чтобы брать выручку только за него
             var startOfMonth = new DateTime(DateTime.UtcNow.Year, DateTime.UtcNow.Month, 1, 0, 0, 0, DateTimeKind.Utc);
 
-            // 2. Считаем реальную сумму продаж (Sales) этого магазина за текущий месяц
-            // Примечание: Убедись, что в твоей сущности Sale поле даты называется CreatedAt или SaleDate, 
-            // а поле суммы — TotalPrice, Amount или TotalCost. Если названия отличаются, подправь их ниже.
+            // 2. Считаем  сумму продаж (Sales) этого магазина за текущий месяц
             decimal totalSales = await _context.Sales
                 .Where(s => s.ShopId == shopId && s.SaleDate >= startOfMonth)
                 .SumAsync(s => s.FinalPrice);
@@ -129,7 +126,7 @@ namespace Albiflora.API.Controllers
             });
         }
 
-        // 5. НОВЫЙ МЕТОД: Переезд торговой точки на другой адрес с новыми расходами
+        // 5. Переезд торговой точки на другой адрес с новыми расходами
         [HttpPut("shops/{id}/relocate")]
         public async Task<IActionResult> RelocateShop(int id, [FromBody] RelocateShopRequest request)
         {
@@ -171,7 +168,7 @@ namespace Albiflora.API.Controllers
         }
     }
 
-    // --- RECORDS (ОПИСАНИЕ МОДЕЛЕЙ ЗАПРОСОВ) ---
+    // --- ОПИСАНИЕ МОДЕЛЕЙ ЗАПРОСОВ ---
     public record AssignRoleRequest(int UserId, string Role, int? ShopId);
 
     public record CreateShopRequest(

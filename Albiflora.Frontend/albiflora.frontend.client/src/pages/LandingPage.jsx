@@ -1,7 +1,7 @@
 ﻿import React, { useEffect, useState } from 'react';
 import '../styles/LandingPage.css';
 import { useNavigate } from 'react-router-dom';
-import Navbar from '../components/Navbar'; // 1. Импортируем наш новый навбар
+import Navbar from '../components/Navbar';
 
 const LandingPage = () => {
     const [topFlowers, setTopFlowers] = useState([]);
@@ -19,7 +19,7 @@ const LandingPage = () => {
 
     return (
         <div className="landing-container">
-            {/* 2. Заменяем старый <nav> на наш новый динамический компонент */}
+            {/* 2. Заменяем старый <nav> */}
             <Navbar />
 
             <header className="hero-section">
@@ -56,5 +56,5 @@ const LandingPage = () => {
         </div>
     );
 };
-
+//НЕ ЗАБЫТЬ ТОВАРЫ ДНЯ
 export default LandingPage;

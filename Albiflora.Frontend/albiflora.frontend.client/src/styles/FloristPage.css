@@ -1,0 +1,105 @@
+/* --- Заголовок и переключатель магазинов --- */
+.header-info-container {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.shop-select {
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 2px solid #ff69b4;
+    font-weight: bold;
+    color: #2c3e50;
+    cursor: pointer;
+    outline: none;
+}
+
+.static-shop-name {
+    font-size: 1.1em;
+    font-weight: bold;
+    color: #ff69b4;
+}
+
+.static-shop-address {
+    font-size: 0.9em;
+    color: #666;
+}
+
+/* --- Формы --- */
+.form-row {
+    display: flex;
+    gap: 10px;
+}
+
+/* --- Таблица --- */
+.sortable-th {
+    cursor: pointer;
+    user-select: none;
+}
+
+.ai-header-th {
+    width: 180px;
+}
+
+.action-cell {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+}
+
+.btn-action-custom {
+    cursor: pointer;
+    border-radius: 4px;
+    padding: 5px 8px;
+}
+
+.btn-sale {
+    background: #e8f5e9;
+    border: 1px solid #c8e6c9;
+}
+
+.btn-write-off {
+    background: #ffebee;
+    border: 1px solid #ffcdd2;
+}
+
+/* --- Модальные окна --- */
+.modal-container {
+    max-width: 400px;
+}
+
+.modal-message {
+    margin: 15px 0;
+}
+
+.modal-actions-container {
+    margin-top: 20px;
+}
+/* --- Стили для выпадающих списков --- */
+select.styled-select {
+    /* 1. Возвращаем стрелочку (appearance: auto) или оставляем none, но добавляем свою */
+    /* Самый простой способ, чтобы всё работало — убрать appearance: none */
+    appearance: auto !important;
+    -webkit-appearance: auto !important;
+    /* 2. Принудительно задаем стили */
+    padding: 10px !important;
+    border: 2px solid #ff69b4 !important;
+    border-radius: 8px !important;
+    background-color: white !important;
+    font-size: 16px !important;
+    cursor: pointer !important;
+    outline: none !important;
+    width: 100% !important;
+    color: #2c3e50 !important;
+    font-weight: 600 !important;
+    /* Если после этого поле все равно выглядит "криво" из-за других стилей, добавим отступы */
+    margin-top: 5px !important;
+    margin-bottom: 5px !important;
+}
+
+    /* Эффект при наведении и фокусе */
+    select.styled-select:focus {
+        border-color: #e91e63 !important;
+        box-shadow: 0 0 5px rgba(255, 105, 180, 0.3) !important;
+    }

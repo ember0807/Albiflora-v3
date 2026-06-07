@@ -34,7 +34,7 @@ if (Environment.GetEnvironmentVariable("DOTNET_RUNNING_IN_CONTAINER") != "true")
 {
     app.UseHttpsRedirection();
 }
-
+app.UseStaticFiles();
 // ПОРЯДОК ВАЖЕН:
 app.UseRouting();
 
@@ -42,7 +42,6 @@ app.UseCors("AllowReactApp"); // Теперь пустит фронтенд с порта 3000
 
 app.UseAuthentication();
 app.UseAuthorization();
-
 app.MapControllers();
 
 
@@ -50,15 +49,30 @@ app.MapControllers();
 using (var scope = app.Services.CreateScope())
 {
     var services = scope.ServiceProvider;
-    try
+    var context = services.GetRequiredService<ApplicationDbContext>();
+
+    int retryCount = 0;
+    bool success = false;
+
+    while (retryCount < 5 && !success) // Пробуем 5 раз
     {
-        var context = services.GetRequiredService<ApplicationDbContext>();
-        context.Database.Migrate(); // Сама создаст базу и применит твой DbSeeder
-        Console.WriteLine("--> База данных Albiflora успешно инициализирована и заполнена!");
+        try
+        {
+            context.Database.Migrate();
+            Console.WriteLine("--> База данных Albiflora успешно инициализирована!");
+            success = true;
+        }
+        catch (Exception ex)
+        {
+            retryCount++;
+            Console.WriteLine($"--> База еще не готова (попытка {retryCount}/5). Ошибка: {ex.Message}");
+            Thread.Sleep(5000); // Ждем 5 секунд перед следующей попыткой
+        }
     }
-    catch (Exception ex)
+
+    if (!success)
     {
-        Console.WriteLine($"--> Ошибка инициализации базы: {ex.Message}");
+        Console.WriteLine("--> Не удалось подключиться к базе после 5 попыток. Приложение запущено без БД.");
     }
 }
 

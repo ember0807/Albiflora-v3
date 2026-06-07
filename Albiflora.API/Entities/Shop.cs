@@ -25,7 +25,13 @@
         public decimal RentPrice { get; set; } = 0;
         public int? RentPaymentDate { get; set; }
         public decimal UtilityBills { get; set; } = 0;
-    
+
+        // Только если true, флористы этого магазина видят ИИ-столбик
+        public bool IsAiEnabled { get; set; } = false;
+
+        // Внешний ключ на владельца (Директора)
+        public int? OwnerId { get; set; }
+        public User? Owner { get; set; }
         public ICollection<Transaction> transactions { get; set; } = new List<Transaction>();
     }
 }

@@ -1,0 +1,225 @@
+/* --- Цветовая палитра: Soft Pink --- */
+:root {
+    --primary-pink: #ffb7c5; /* Основной нежно-розовый */
+    --hover-pink: #ff9aa2; /* Чуть темнее при наведении */
+    --bg-pink: #fff5f7; /* Фон для выделения */
+    --border-soft: #f8c8d0; /* Мягкая обводка */
+    --text-dark: #5c5456; /* Темно-серый вместо черного */
+}
+
+.builder-page {
+    padding: 25px;
+    background-color: #fdfafb;
+    min-height: 100vh;
+    font-family: 'Segoe UI', sans-serif;
+    color: var(--text-dark);
+}
+
+.builder-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #eee;
+}
+
+    .builder-header h2 {
+        color: var(--text-dark);
+    }
+
+.btn-back {
+    background: white;
+    border: 1px solid #ddd;
+    padding: 8px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+    .btn-back:hover {
+        background: #fdfdfd;
+        border-color: var(--primary-pink);
+    }
+
+/* --- Layout --- */
+.builder-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+/* --- Склад --- */
+.inventory-list {
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 16px;
+    border: 1px solid #f0f0f0;
+}
+
+.item-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 15px;
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: 10px;
+    margin-bottom: 8px;
+    transition: all 0.3s;
+}
+
+    .item-card:hover {
+        background-color: var(--bg-pink);
+        border-color: var(--primary-pink);
+    }
+
+/* --- КНОПКИ +/- --- */
+.controls {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-min, .btn-plus {
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+    transition: all 0.2s;
+}
+
+.btn-min {
+    background: #fff0f0;
+    color: #e57373;
+}
+
+    .btn-min:hover {
+        background: #ffcdd2;
+    }
+
+.btn-plus {
+    background: #e8f5e9;
+    color: #81c784;
+}
+
+    .btn-plus:hover {
+        background: #c8e6c9;
+    }
+
+/* --- Корзина --- */
+.cart-list {
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 16px;
+    border: 1px solid #f0f0f0;
+    position: sticky;
+    top: 25px;
+}
+
+/* --- Инпуты и кнопка создания --- */
+.form-input {
+    padding: 12px;
+    border: 1px solid #eee;
+    border-radius: 10px;
+    outline: none;
+}
+
+    .form-input:focus {
+        border-color: var(--primary-pink);
+    }
+
+.btn-submit-bouquet {
+    background-color: var(--primary-pink);
+    color: white;
+    border: none;
+    padding: 15px;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+    width: 100%; /* Новое свойство: растягиваем на 100% */
+    box-sizing: border-box; /* Чтобы padding не увеличивал кнопку за пределы блока */
+}
+
+    .btn-submit-bouquet:hover {
+        background-color: var(--hover-pink);
+    }
+
+    .btn-submit-bouquet:disabled {
+        background-color: #ccc;
+        cursor: not-allowed;
+    }
+
+/* Экономика */
+.totals-block {
+    background: #fffafa;
+    padding: 15px;
+    border-radius: 10px;
+    border: 1px solid #fceef0;
+}
+
+.stats-sale .stats-value {
+    color: var(--primary-pink);
+    font-size: 1.2rem;
+}
+/* --- Поиск по складу (Стилизуем под общую тему) --- */
+.search-input {
+    width: 100%;
+    padding: 12px 15px;
+    margin-bottom: 20px;
+    border: 1px solid #eee; /* Тонкая, аккуратная обводка */
+    border-radius: 10px; /* Скругление как у карточек */
+    font-size: 1rem;
+    box-sizing: border-box; /* Чтобы padding не ломал ширину */
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+}
+
+    .search-input:focus {
+        border-color: var(--primary-pink); /* Нежно-розовый при фокусе */
+        box-shadow: 0 0 0 3px rgba(255, 183, 197, 0.2); /* Легкое свечение */
+    }
+
+    .search-input::placeholder {
+        color: #c0c0c0; /* Чуть светлее, чтобы не отвлекал */
+    }
+
+/* Прячем стандартный страшный инпут */
+.hidden-file-input {
+    display: none;
+}
+
+/* Красивая кнопка-заглушка для выбора файла */
+.custom-file-upload {
+    display: block;
+    padding: 12px;
+    background-color: #fff;
+    border: 1px dashed var(--primary-pink); /* Пунктирная рамка для красоты */
+    color: #888;
+    border-radius: 10px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+    .custom-file-upload:hover {
+        background-color: var(--bg-pink);
+        border-style: solid; /* При наведении меняем на сплошную */
+    }
+
+/* Если файл выбран (можно добавить логику, но пока пусть будет так) */
+.file-selected {
+    border-color: #81c784;
+    color: #2e7d32;
+    background-color: #f1f8e9;
+}
+.builder-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 35px; /* Было 25px, добавили немного воздуха */
+    width: 100%; /* Гарантируем, что форма занимает всю ширину контейнера */
+}

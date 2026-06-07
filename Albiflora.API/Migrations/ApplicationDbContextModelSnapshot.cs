@@ -22,6 +22,63 @@ namespace Albiflora.API.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
+            modelBuilder.Entity("Albiflora.API.Entities.Bouquet", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("PhotoUrl")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<decimal>("Price")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("numeric(18,2)");
+
+                    b.Property<int>("ShopId")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Bouquets");
+                });
+
+            modelBuilder.Entity("Albiflora.API.Entities.BouquetItem", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("BouquetId")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("InventoryItemId")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("Quantity")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("BouquetId");
+
+                    b.HasIndex("InventoryItemId");
+
+                    b.ToTable("BouquetItems");
+                });
+
             modelBuilder.Entity("Albiflora.API.Entities.Flower", b =>
                 {
                     b.Property<int>("Id")
@@ -668,9 +725,9 @@ namespace Albiflora.API.Migrations
                         new
                         {
                             Id = 1,
-                            ArrivalDate = new DateTime(2026, 6, 4, 20, 58, 3, 471, DateTimeKind.Utc).AddTicks(4753),
+                            ArrivalDate = new DateTime(2026, 6, 5, 18, 57, 55, 933, DateTimeKind.Utc).AddTicks(6781),
                             DiscountPercent = 5m,
-                            ExpiryDate = new DateTime(2026, 6, 8, 20, 58, 3, 471, DateTimeKind.Utc).AddTicks(4754),
+                            ExpiryDate = new DateTime(2026, 6, 9, 18, 57, 55, 933, DateTimeKind.Utc).AddTicks(6782),
                             FlowerId = 1,
                             PurchasePrice = 217m,
                             Quantity = 28,
@@ -683,9 +740,9 @@ namespace Albiflora.API.Migrations
                         new
                         {
                             Id = 2,
-                            ArrivalDate = new DateTime(2026, 6, 4, 20, 58, 3, 471, DateTimeKind.Utc).AddTicks(4763),
+                            ArrivalDate = new DateTime(2026, 6, 5, 18, 57, 55, 933, DateTimeKind.Utc).AddTicks(6791),
                             DiscountPercent = 0m,
-                            ExpiryDate = new DateTime(2026, 6, 10, 20, 58, 3, 471, DateTimeKind.Utc).AddTicks(4763),
+                            ExpiryDate = new DateTime(2026, 6, 11, 18, 57, 55, 933, DateTimeKind.Utc).AddTicks(6792),
                             FlowerId = 2,
                             PurchasePrice = 178m,
                             Quantity = 94,
@@ -698,9 +755,9 @@ namespace Albiflora.API.Migrations
                         new
                         {
                             Id = 3,
-                            ArrivalDate = new DateTime(2026, 6, 3, 20, 58, 3, 471, DateTimeKind.Utc).AddTicks(4766),
+                            ArrivalDate = new DateTime(2026, 6, 4, 18, 57, 55, 933, DateTimeKind.Utc).AddTicks(6794),
                             DiscountPercent = 0m,
-                            ExpiryDate = new DateTime(2026, 6, 10, 20, 58, 3, 471, DateTimeKind.Utc).AddTicks(4766),
+                            ExpiryDate = new DateTime(2026, 6, 11, 18, 57, 55, 933, DateTimeKind.Utc).AddTicks(6795),
                             FlowerId = 3,
                             PurchasePrice = 145m,
                             Quantity = 69,
@@ -713,9 +770,9 @@ namespace Albiflora.API.Migrations
                         new
                         {
                             Id = 4,
-                            ArrivalDate = new DateTime(2026, 6, 3, 20, 58, 3, 471, DateTimeKind.Utc).AddTicks(4769),
+                            ArrivalDate = new DateTime(2026, 6, 4, 18, 57, 55, 933, DateTimeKind.Utc).AddTicks(6797),
                             DiscountPercent = 10m,
-                            ExpiryDate = new DateTime(2026, 6, 7, 20, 58, 3, 471, DateTimeKind.Utc).AddTicks(4769),
+                            ExpiryDate = new DateTime(2026, 6, 8, 18, 57, 55, 933, DateTimeKind.Utc).AddTicks(6797),
                             FlowerId = 4,
                             PurchasePrice = 88m,
                             Quantity = 89,
@@ -728,9 +785,9 @@ namespace Albiflora.API.Migrations
                         new
                         {
                             Id = 5,
-                            ArrivalDate = new DateTime(2026, 6, 4, 20, 58, 3, 471, DateTimeKind.Utc).AddTicks(4771),
+                            ArrivalDate = new DateTime(2026, 6, 5, 18, 57, 55, 933, DateTimeKind.Utc).AddTicks(6800),
                             DiscountPercent = 5m,
-                            ExpiryDate = new DateTime(2026, 6, 7, 20, 58, 3, 471, DateTimeKind.Utc).AddTicks(4771),
+                            ExpiryDate = new DateTime(2026, 6, 8, 18, 57, 55, 933, DateTimeKind.Utc).AddTicks(6800),
                             FlowerId = 5,
                             PurchasePrice = 86m,
                             Quantity = 87,
@@ -743,9 +800,9 @@ namespace Albiflora.API.Migrations
                         new
                         {
                             Id = 6,
-                            ArrivalDate = new DateTime(2026, 6, 3, 20, 58, 3, 471, DateTimeKind.Utc).AddTicks(4774),
+                            ArrivalDate = new DateTime(2026, 6, 4, 18, 57, 55, 933, DateTimeKind.Utc).AddTicks(6803),
                             DiscountPercent = 5m,
-                            ExpiryDate = new DateTime(2026, 6, 11, 20, 58, 3, 471, DateTimeKind.Utc).AddTicks(4774),
+                            ExpiryDate = new DateTime(2026, 6, 12, 18, 57, 55, 933, DateTimeKind.Utc).AddTicks(6803),
                             FlowerId = 6,
                             PurchasePrice = 195m,
                             Quantity = 15,
@@ -758,9 +815,9 @@ namespace Albiflora.API.Migrations
                         new
                         {
                             Id = 7,
-                            ArrivalDate = new DateTime(2026, 6, 3, 20, 58, 3, 471, DateTimeKind.Utc).AddTicks(4776),
+                            ArrivalDate = new DateTime(2026, 6, 4, 18, 57, 55, 933, DateTimeKind.Utc).AddTicks(6805),
                             DiscountPercent = 10m,
-                            ExpiryDate = new DateTime(2026, 6, 7, 20, 58, 3, 471, DateTimeKind.Utc).AddTicks(4776),
+                            ExpiryDate = new DateTime(2026, 6, 8, 18, 57, 55, 933, DateTimeKind.Utc).AddTicks(6805),
                             FlowerId = 7,
                             PurchasePrice = 87m,
                             Quantity = 20,
@@ -773,9 +830,9 @@ namespace Albiflora.API.Migrations
                         new
                         {
                             Id = 8,
-                            ArrivalDate = new DateTime(2026, 6, 4, 20, 58, 3, 471, DateTimeKind.Utc).AddTicks(4778),
+                            ArrivalDate = new DateTime(2026, 6, 5, 18, 57, 55, 933, DateTimeKind.Utc).AddTicks(6807),
                             DiscountPercent = 0m,
-                            ExpiryDate = new DateTime(2026, 6, 10, 20, 58, 3, 471, DateTimeKind.Utc).AddTicks(4778),
+                            ExpiryDate = new DateTime(2026, 6, 11, 18, 57, 55, 933, DateTimeKind.Utc).AddTicks(6808),
                             FlowerId = 8,
                             PurchasePrice = 243m,
                             Quantity = 83,
@@ -788,9 +845,9 @@ namespace Albiflora.API.Migrations
                         new
                         {
                             Id = 9,
-                            ArrivalDate = new DateTime(2026, 6, 4, 20, 58, 3, 471, DateTimeKind.Utc).AddTicks(4780),
+                            ArrivalDate = new DateTime(2026, 6, 5, 18, 57, 55, 933, DateTimeKind.Utc).AddTicks(6810),
                             DiscountPercent = 5m,
-                            ExpiryDate = new DateTime(2026, 6, 7, 20, 58, 3, 471, DateTimeKind.Utc).AddTicks(4781),
+                            ExpiryDate = new DateTime(2026, 6, 8, 18, 57, 55, 933, DateTimeKind.Utc).AddTicks(6810),
                             FlowerId = 9,
                             PurchasePrice = 62m,
                             Quantity = 89,
@@ -803,9 +860,9 @@ namespace Albiflora.API.Migrations
                         new
                         {
                             Id = 10,
-                            ArrivalDate = new DateTime(2026, 6, 4, 20, 58, 3, 471, DateTimeKind.Utc).AddTicks(4783),
+                            ArrivalDate = new DateTime(2026, 6, 5, 18, 57, 55, 933, DateTimeKind.Utc).AddTicks(6813),
                             DiscountPercent = 0m,
-                            ExpiryDate = new DateTime(2026, 6, 7, 20, 58, 3, 471, DateTimeKind.Utc).AddTicks(4784),
+                            ExpiryDate = new DateTime(2026, 6, 8, 18, 57, 55, 933, DateTimeKind.Utc).AddTicks(6813),
                             FlowerId = 10,
                             PurchasePrice = 116m,
                             Quantity = 90,
@@ -818,9 +875,9 @@ namespace Albiflora.API.Migrations
                         new
                         {
                             Id = 11,
-                            ArrivalDate = new DateTime(2026, 6, 3, 20, 58, 3, 471, DateTimeKind.Utc).AddTicks(4785),
+                            ArrivalDate = new DateTime(2026, 6, 4, 18, 57, 55, 933, DateTimeKind.Utc).AddTicks(6815),
                             DiscountPercent = 0m,
-                            ExpiryDate = new DateTime(2026, 6, 7, 20, 58, 3, 471, DateTimeKind.Utc).AddTicks(4786),
+                            ExpiryDate = new DateTime(2026, 6, 8, 18, 57, 55, 933, DateTimeKind.Utc).AddTicks(6815),
                             FlowerId = 11,
                             PurchasePrice = 159m,
                             Quantity = 67,
@@ -833,9 +890,9 @@ namespace Albiflora.API.Migrations
                         new
                         {
                             Id = 12,
-                            ArrivalDate = new DateTime(2026, 6, 3, 20, 58, 3, 471, DateTimeKind.Utc).AddTicks(4788),
+                            ArrivalDate = new DateTime(2026, 6, 4, 18, 57, 55, 933, DateTimeKind.Utc).AddTicks(6817),
                             DiscountPercent = 10m,
-                            ExpiryDate = new DateTime(2026, 6, 9, 20, 58, 3, 471, DateTimeKind.Utc).AddTicks(4788),
+                            ExpiryDate = new DateTime(2026, 6, 10, 18, 57, 55, 933, DateTimeKind.Utc).AddTicks(6817),
                             FlowerId = 12,
                             PurchasePrice = 65m,
                             Quantity = 18,
@@ -848,9 +905,9 @@ namespace Albiflora.API.Migrations
                         new
                         {
                             Id = 13,
-                            ArrivalDate = new DateTime(2026, 6, 4, 20, 58, 3, 471, DateTimeKind.Utc).AddTicks(4790),
+                            ArrivalDate = new DateTime(2026, 6, 5, 18, 57, 55, 933, DateTimeKind.Utc).AddTicks(6819),
                             DiscountPercent = 0m,
-                            ExpiryDate = new DateTime(2026, 6, 11, 20, 58, 3, 471, DateTimeKind.Utc).AddTicks(4790),
+                            ExpiryDate = new DateTime(2026, 6, 12, 18, 57, 55, 933, DateTimeKind.Utc).AddTicks(6820),
                             FlowerId = 13,
                             PurchasePrice = 204m,
                             Quantity = 54,
@@ -863,9 +920,9 @@ namespace Albiflora.API.Migrations
                         new
                         {
                             Id = 14,
-                            ArrivalDate = new DateTime(2026, 6, 3, 20, 58, 3, 471, DateTimeKind.Utc).AddTicks(4792),
+                            ArrivalDate = new DateTime(2026, 6, 4, 18, 57, 55, 933, DateTimeKind.Utc).AddTicks(6821),
                             DiscountPercent = 5m,
-                            ExpiryDate = new DateTime(2026, 6, 7, 20, 58, 3, 471, DateTimeKind.Utc).AddTicks(4793),
+                            ExpiryDate = new DateTime(2026, 6, 8, 18, 57, 55, 933, DateTimeKind.Utc).AddTicks(6822),
                             FlowerId = 14,
                             PurchasePrice = 150m,
                             Quantity = 110,
@@ -878,9 +935,9 @@ namespace Albiflora.API.Migrations
                         new
                         {
                             Id = 15,
-                            ArrivalDate = new DateTime(2026, 6, 4, 20, 58, 3, 471, DateTimeKind.Utc).AddTicks(4794),
+                            ArrivalDate = new DateTime(2026, 6, 5, 18, 57, 55, 933, DateTimeKind.Utc).AddTicks(6824),
                             DiscountPercent = 0m,
-                            ExpiryDate = new DateTime(2026, 6, 9, 20, 58, 3, 471, DateTimeKind.Utc).AddTicks(4795),
+                            ExpiryDate = new DateTime(2026, 6, 10, 18, 57, 55, 933, DateTimeKind.Utc).AddTicks(6824),
                             FlowerId = 15,
                             PurchasePrice = 289m,
                             Quantity = 89,
@@ -893,9 +950,9 @@ namespace Albiflora.API.Migrations
                         new
                         {
                             Id = 16,
-                            ArrivalDate = new DateTime(2026, 6, 3, 20, 58, 3, 471, DateTimeKind.Utc).AddTicks(4797),
+                            ArrivalDate = new DateTime(2026, 6, 4, 18, 57, 55, 933, DateTimeKind.Utc).AddTicks(6826),
                             DiscountPercent = 0m,
-                            ExpiryDate = new DateTime(2026, 6, 10, 20, 58, 3, 471, DateTimeKind.Utc).AddTicks(4797),
+                            ExpiryDate = new DateTime(2026, 6, 11, 18, 57, 55, 933, DateTimeKind.Utc).AddTicks(6826),
                             FlowerId = 16,
                             PurchasePrice = 244m,
                             Quantity = 29,
@@ -908,9 +965,9 @@ namespace Albiflora.API.Migrations
                         new
                         {
                             Id = 17,
-                            ArrivalDate = new DateTime(2026, 6, 3, 20, 58, 3, 471, DateTimeKind.Utc).AddTicks(4799),
+                            ArrivalDate = new DateTime(2026, 6, 4, 18, 57, 55, 933, DateTimeKind.Utc).AddTicks(6828),
                             DiscountPercent = 0m,
-                            ExpiryDate = new DateTime(2026, 6, 12, 20, 58, 3, 471, DateTimeKind.Utc).AddTicks(4799),
+                            ExpiryDate = new DateTime(2026, 6, 13, 18, 57, 55, 933, DateTimeKind.Utc).AddTicks(6828),
                             FlowerId = 17,
                             PurchasePrice = 241m,
                             Quantity = 90,
@@ -923,9 +980,9 @@ namespace Albiflora.API.Migrations
                         new
                         {
                             Id = 18,
-                            ArrivalDate = new DateTime(2026, 6, 4, 20, 58, 3, 471, DateTimeKind.Utc).AddTicks(4814),
+                            ArrivalDate = new DateTime(2026, 6, 5, 18, 57, 55, 933, DateTimeKind.Utc).AddTicks(6830),
                             DiscountPercent = 0m,
-                            ExpiryDate = new DateTime(2026, 6, 8, 20, 58, 3, 471, DateTimeKind.Utc).AddTicks(4815),
+                            ExpiryDate = new DateTime(2026, 6, 9, 18, 57, 55, 933, DateTimeKind.Utc).AddTicks(6831),
                             FlowerId = 18,
                             PurchasePrice = 56m,
                             Quantity = 112,
@@ -938,9 +995,9 @@ namespace Albiflora.API.Migrations
                         new
                         {
                             Id = 19,
-                            ArrivalDate = new DateTime(2026, 6, 3, 20, 58, 3, 471, DateTimeKind.Utc).AddTicks(4817),
+                            ArrivalDate = new DateTime(2026, 6, 4, 18, 57, 55, 933, DateTimeKind.Utc).AddTicks(6833),
                             DiscountPercent = 0m,
-                            ExpiryDate = new DateTime(2026, 6, 7, 20, 58, 3, 471, DateTimeKind.Utc).AddTicks(4817),
+                            ExpiryDate = new DateTime(2026, 6, 8, 18, 57, 55, 933, DateTimeKind.Utc).AddTicks(6833),
                             FlowerId = 19,
                             PurchasePrice = 104m,
                             Quantity = 59,
@@ -953,9 +1010,9 @@ namespace Albiflora.API.Migrations
                         new
                         {
                             Id = 20,
-                            ArrivalDate = new DateTime(2026, 6, 4, 20, 58, 3, 471, DateTimeKind.Utc).AddTicks(4819),
+                            ArrivalDate = new DateTime(2026, 6, 5, 18, 57, 55, 933, DateTimeKind.Utc).AddTicks(6835),
                             DiscountPercent = 10m,
-                            ExpiryDate = new DateTime(2026, 6, 7, 20, 58, 3, 471, DateTimeKind.Utc).AddTicks(4820),
+                            ExpiryDate = new DateTime(2026, 6, 8, 18, 57, 55, 933, DateTimeKind.Utc).AddTicks(6835),
                             FlowerId = 20,
                             PurchasePrice = 130m,
                             Quantity = 93,
@@ -968,9 +1025,9 @@ namespace Albiflora.API.Migrations
                         new
                         {
                             Id = 21,
-                            ArrivalDate = new DateTime(2026, 6, 4, 20, 58, 3, 471, DateTimeKind.Utc).AddTicks(4821),
+                            ArrivalDate = new DateTime(2026, 6, 5, 18, 57, 55, 933, DateTimeKind.Utc).AddTicks(6837),
                             DiscountPercent = 10m,
-                            ExpiryDate = new DateTime(2026, 6, 10, 20, 58, 3, 471, DateTimeKind.Utc).AddTicks(4822),
+                            ExpiryDate = new DateTime(2026, 6, 11, 18, 57, 55, 933, DateTimeKind.Utc).AddTicks(6837),
                             FlowerId = 21,
                             PurchasePrice = 273m,
                             Quantity = 112,
@@ -983,9 +1040,9 @@ namespace Albiflora.API.Migrations
                         new
                         {
                             Id = 22,
-                            ArrivalDate = new DateTime(2026, 6, 4, 20, 58, 3, 471, DateTimeKind.Utc).AddTicks(4824),
+                            ArrivalDate = new DateTime(2026, 6, 5, 18, 57, 55, 933, DateTimeKind.Utc).AddTicks(6839),
                             DiscountPercent = 0m,
-                            ExpiryDate = new DateTime(2026, 6, 8, 20, 58, 3, 471, DateTimeKind.Utc).AddTicks(4824),
+                            ExpiryDate = new DateTime(2026, 6, 9, 18, 57, 55, 933, DateTimeKind.Utc).AddTicks(6839),
                             FlowerId = 22,
                             PurchasePrice = 206m,
                             Quantity = 46,
@@ -998,9 +1055,9 @@ namespace Albiflora.API.Migrations
                         new
                         {
                             Id = 23,
-                            ArrivalDate = new DateTime(2026, 6, 4, 20, 58, 3, 471, DateTimeKind.Utc).AddTicks(4826),
+                            ArrivalDate = new DateTime(2026, 6, 5, 18, 57, 55, 933, DateTimeKind.Utc).AddTicks(6841),
                             DiscountPercent = 10m,
-                            ExpiryDate = new DateTime(2026, 6, 8, 20, 58, 3, 471, DateTimeKind.Utc).AddTicks(4826),
+                            ExpiryDate = new DateTime(2026, 6, 9, 18, 57, 55, 933, DateTimeKind.Utc).AddTicks(6842),
                             FlowerId = 23,
                             PurchasePrice = 296m,
                             Quantity = 29,
@@ -1013,9 +1070,9 @@ namespace Albiflora.API.Migrations
                         new
                         {
                             Id = 24,
-                            ArrivalDate = new DateTime(2026, 6, 4, 20, 58, 3, 471, DateTimeKind.Utc).AddTicks(4828),
+                            ArrivalDate = new DateTime(2026, 6, 5, 18, 57, 55, 933, DateTimeKind.Utc).AddTicks(6844),
                             DiscountPercent = 5m,
-                            ExpiryDate = new DateTime(2026, 6, 12, 20, 58, 3, 471, DateTimeKind.Utc).AddTicks(4828),
+                            ExpiryDate = new DateTime(2026, 6, 13, 18, 57, 55, 933, DateTimeKind.Utc).AddTicks(6844),
                             FlowerId = 24,
                             PurchasePrice = 189m,
                             Quantity = 27,
@@ -1028,9 +1085,9 @@ namespace Albiflora.API.Migrations
                         new
                         {
                             Id = 25,
-                            ArrivalDate = new DateTime(2026, 6, 3, 20, 58, 3, 471, DateTimeKind.Utc).AddTicks(4830),
+                            ArrivalDate = new DateTime(2026, 6, 4, 18, 57, 55, 933, DateTimeKind.Utc).AddTicks(6846),
                             DiscountPercent = 5m,
-                            ExpiryDate = new DateTime(2026, 6, 11, 20, 58, 3, 471, DateTimeKind.Utc).AddTicks(4831),
+                            ExpiryDate = new DateTime(2026, 6, 12, 18, 57, 55, 933, DateTimeKind.Utc).AddTicks(6846),
                             FlowerId = 25,
                             PurchasePrice = 137m,
                             Quantity = 63,
@@ -1043,9 +1100,9 @@ namespace Albiflora.API.Migrations
                         new
                         {
                             Id = 26,
-                            ArrivalDate = new DateTime(2026, 6, 3, 20, 58, 3, 471, DateTimeKind.Utc).AddTicks(4832),
+                            ArrivalDate = new DateTime(2026, 6, 4, 18, 57, 55, 933, DateTimeKind.Utc).AddTicks(6848),
                             DiscountPercent = 10m,
-                            ExpiryDate = new DateTime(2026, 6, 9, 20, 58, 3, 471, DateTimeKind.Utc).AddTicks(4833),
+                            ExpiryDate = new DateTime(2026, 6, 10, 18, 57, 55, 933, DateTimeKind.Utc).AddTicks(6848),
                             FlowerId = 26,
                             PurchasePrice = 76m,
                             Quantity = 34,
@@ -1058,9 +1115,9 @@ namespace Albiflora.API.Migrations
                         new
                         {
                             Id = 27,
-                            ArrivalDate = new DateTime(2026, 6, 3, 20, 58, 3, 471, DateTimeKind.Utc).AddTicks(4834),
+                            ArrivalDate = new DateTime(2026, 6, 4, 18, 57, 55, 933, DateTimeKind.Utc).AddTicks(6850),
                             DiscountPercent = 10m,
-                            ExpiryDate = new DateTime(2026, 6, 8, 20, 58, 3, 471, DateTimeKind.Utc).AddTicks(4835),
+                            ExpiryDate = new DateTime(2026, 6, 9, 18, 57, 55, 933, DateTimeKind.Utc).AddTicks(6850),
                             FlowerId = 27,
                             PurchasePrice = 150m,
                             Quantity = 110,
@@ -1073,9 +1130,9 @@ namespace Albiflora.API.Migrations
                         new
                         {
                             Id = 28,
-                            ArrivalDate = new DateTime(2026, 6, 3, 20, 58, 3, 471, DateTimeKind.Utc).AddTicks(4837),
+                            ArrivalDate = new DateTime(2026, 6, 4, 18, 57, 55, 933, DateTimeKind.Utc).AddTicks(6852),
                             DiscountPercent = 10m,
-                            ExpiryDate = new DateTime(2026, 6, 8, 20, 58, 3, 471, DateTimeKind.Utc).AddTicks(4837),
+                            ExpiryDate = new DateTime(2026, 6, 9, 18, 57, 55, 933, DateTimeKind.Utc).AddTicks(6852),
                             FlowerId = 28,
                             PurchasePrice = 185m,
                             Quantity = 113,
@@ -1088,9 +1145,9 @@ namespace Albiflora.API.Migrations
                         new
                         {
                             Id = 29,
-                            ArrivalDate = new DateTime(2026, 6, 3, 20, 58, 3, 471, DateTimeKind.Utc).AddTicks(4839),
+                            ArrivalDate = new DateTime(2026, 6, 4, 18, 57, 55, 933, DateTimeKind.Utc).AddTicks(6854),
                             DiscountPercent = 10m,
-                            ExpiryDate = new DateTime(2026, 6, 8, 20, 58, 3, 471, DateTimeKind.Utc).AddTicks(4839),
+                            ExpiryDate = new DateTime(2026, 6, 9, 18, 57, 55, 933, DateTimeKind.Utc).AddTicks(6854),
                             FlowerId = 29,
                             PurchasePrice = 181m,
                             Quantity = 40,
@@ -1103,9 +1160,9 @@ namespace Albiflora.API.Migrations
                         new
                         {
                             Id = 30,
-                            ArrivalDate = new DateTime(2026, 6, 4, 20, 58, 3, 471, DateTimeKind.Utc).AddTicks(4841),
+                            ArrivalDate = new DateTime(2026, 6, 5, 18, 57, 55, 933, DateTimeKind.Utc).AddTicks(6856),
                             DiscountPercent = 0m,
-                            ExpiryDate = new DateTime(2026, 6, 11, 20, 58, 3, 471, DateTimeKind.Utc).AddTicks(4841),
+                            ExpiryDate = new DateTime(2026, 6, 12, 18, 57, 55, 933, DateTimeKind.Utc).AddTicks(6857),
                             FlowerId = 30,
                             PurchasePrice = 107m,
                             Quantity = 82,
@@ -1118,9 +1175,9 @@ namespace Albiflora.API.Migrations
                         new
                         {
                             Id = 31,
-                            ArrivalDate = new DateTime(2026, 6, 3, 20, 58, 3, 471, DateTimeKind.Utc).AddTicks(4843),
+                            ArrivalDate = new DateTime(2026, 6, 4, 18, 57, 55, 933, DateTimeKind.Utc).AddTicks(6858),
                             DiscountPercent = 5m,
-                            ExpiryDate = new DateTime(2026, 6, 12, 20, 58, 3, 471, DateTimeKind.Utc).AddTicks(4844),
+                            ExpiryDate = new DateTime(2026, 6, 13, 18, 57, 55, 933, DateTimeKind.Utc).AddTicks(6859),
                             FlowerId = 31,
                             PurchasePrice = 244m,
                             Quantity = 114,
@@ -1133,9 +1190,9 @@ namespace Albiflora.API.Migrations
                         new
                         {
                             Id = 32,
-                            ArrivalDate = new DateTime(2026, 6, 3, 20, 58, 3, 471, DateTimeKind.Utc).AddTicks(4846),
+                            ArrivalDate = new DateTime(2026, 6, 4, 18, 57, 55, 933, DateTimeKind.Utc).AddTicks(6861),
                             DiscountPercent = 5m,
-                            ExpiryDate = new DateTime(2026, 6, 7, 20, 58, 3, 471, DateTimeKind.Utc).AddTicks(4846),
+                            ExpiryDate = new DateTime(2026, 6, 8, 18, 57, 55, 933, DateTimeKind.Utc).AddTicks(6861),
                             FlowerId = 32,
                             PurchasePrice = 196m,
                             Quantity = 81,
@@ -1148,9 +1205,9 @@ namespace Albiflora.API.Migrations
                         new
                         {
                             Id = 33,
-                            ArrivalDate = new DateTime(2026, 6, 3, 20, 58, 3, 471, DateTimeKind.Utc).AddTicks(4848),
+                            ArrivalDate = new DateTime(2026, 6, 4, 18, 57, 55, 933, DateTimeKind.Utc).AddTicks(6863),
                             DiscountPercent = 0m,
-                            ExpiryDate = new DateTime(2026, 6, 11, 20, 58, 3, 471, DateTimeKind.Utc).AddTicks(4848),
+                            ExpiryDate = new DateTime(2026, 6, 12, 18, 57, 55, 933, DateTimeKind.Utc).AddTicks(6863),
                             FlowerId = 33,
                             PurchasePrice = 136m,
                             Quantity = 90,
@@ -1163,9 +1220,9 @@ namespace Albiflora.API.Migrations
                         new
                         {
                             Id = 34,
-                            ArrivalDate = new DateTime(2026, 6, 4, 20, 58, 3, 471, DateTimeKind.Utc).AddTicks(4850),
+                            ArrivalDate = new DateTime(2026, 6, 5, 18, 57, 55, 933, DateTimeKind.Utc).AddTicks(6866),
                             DiscountPercent = 0m,
-                            ExpiryDate = new DateTime(2026, 6, 8, 20, 58, 3, 471, DateTimeKind.Utc).AddTicks(4851),
+                            ExpiryDate = new DateTime(2026, 6, 9, 18, 57, 55, 933, DateTimeKind.Utc).AddTicks(6866),
                             FlowerId = 34,
                             PurchasePrice = 99m,
                             Quantity = 20,
@@ -1178,9 +1235,9 @@ namespace Albiflora.API.Migrations
                         new
                         {
                             Id = 35,
-                            ArrivalDate = new DateTime(2026, 6, 4, 20, 58, 3, 471, DateTimeKind.Utc).AddTicks(4853),
+                            ArrivalDate = new DateTime(2026, 6, 5, 18, 57, 55, 933, DateTimeKind.Utc).AddTicks(6868),
                             DiscountPercent = 5m,
-                            ExpiryDate = new DateTime(2026, 6, 9, 20, 58, 3, 471, DateTimeKind.Utc).AddTicks(4853),
+                            ExpiryDate = new DateTime(2026, 6, 10, 18, 57, 55, 933, DateTimeKind.Utc).AddTicks(6868),
                             FlowerId = 35,
                             PurchasePrice = 122m,
                             Quantity = 107,
@@ -1193,9 +1250,9 @@ namespace Albiflora.API.Migrations
                         new
                         {
                             Id = 36,
-                            ArrivalDate = new DateTime(2026, 6, 4, 20, 58, 3, 471, DateTimeKind.Utc).AddTicks(4855),
+                            ArrivalDate = new DateTime(2026, 6, 5, 18, 57, 55, 933, DateTimeKind.Utc).AddTicks(6870),
                             DiscountPercent = 10m,
-                            ExpiryDate = new DateTime(2026, 6, 8, 20, 58, 3, 471, DateTimeKind.Utc).AddTicks(4855),
+                            ExpiryDate = new DateTime(2026, 6, 9, 18, 57, 55, 933, DateTimeKind.Utc).AddTicks(6870),
                             FlowerId = 36,
                             PurchasePrice = 215m,
                             Quantity = 52,
@@ -1208,9 +1265,9 @@ namespace Albiflora.API.Migrations
                         new
                         {
                             Id = 37,
-                            ArrivalDate = new DateTime(2026, 6, 4, 20, 58, 3, 471, DateTimeKind.Utc).AddTicks(4857),
+                            ArrivalDate = new DateTime(2026, 6, 5, 18, 57, 55, 933, DateTimeKind.Utc).AddTicks(6872),
                             DiscountPercent = 10m,
-                            ExpiryDate = new DateTime(2026, 6, 9, 20, 58, 3, 471, DateTimeKind.Utc).AddTicks(4858),
+                            ExpiryDate = new DateTime(2026, 6, 10, 18, 57, 55, 933, DateTimeKind.Utc).AddTicks(6873),
                             FlowerId = 37,
                             PurchasePrice = 198m,
                             Quantity = 55,
@@ -1223,9 +1280,9 @@ namespace Albiflora.API.Migrations
                         new
                         {
                             Id = 38,
-                            ArrivalDate = new DateTime(2026, 6, 4, 20, 58, 3, 471, DateTimeKind.Utc).AddTicks(4860),
+                            ArrivalDate = new DateTime(2026, 6, 5, 18, 57, 55, 933, DateTimeKind.Utc).AddTicks(6874),
                             DiscountPercent = 10m,
-                            ExpiryDate = new DateTime(2026, 6, 8, 20, 58, 3, 471, DateTimeKind.Utc).AddTicks(4860),
+                            ExpiryDate = new DateTime(2026, 6, 9, 18, 57, 55, 933, DateTimeKind.Utc).AddTicks(6875),
                             FlowerId = 38,
                             PurchasePrice = 128m,
                             Quantity = 107,
@@ -1238,9 +1295,9 @@ namespace Albiflora.API.Migrations
                         new
                         {
                             Id = 39,
-                            ArrivalDate = new DateTime(2026, 6, 3, 20, 58, 3, 471, DateTimeKind.Utc).AddTicks(4862),
+                            ArrivalDate = new DateTime(2026, 6, 4, 18, 57, 55, 933, DateTimeKind.Utc).AddTicks(6876),
                             DiscountPercent = 10m,
-                            ExpiryDate = new DateTime(2026, 6, 12, 20, 58, 3, 471, DateTimeKind.Utc).AddTicks(4862),
+                            ExpiryDate = new DateTime(2026, 6, 13, 18, 57, 55, 933, DateTimeKind.Utc).AddTicks(6877),
                             FlowerId = 39,
                             PurchasePrice = 54m,
                             Quantity = 58,
@@ -1253,9 +1310,9 @@ namespace Albiflora.API.Migrations
                         new
                         {
                             Id = 40,
-                            ArrivalDate = new DateTime(2026, 6, 3, 20, 58, 3, 471, DateTimeKind.Utc).AddTicks(4864),
+                            ArrivalDate = new DateTime(2026, 6, 4, 18, 57, 55, 933, DateTimeKind.Utc).AddTicks(6879),
                             DiscountPercent = 5m,
-                            ExpiryDate = new DateTime(2026, 6, 7, 20, 58, 3, 471, DateTimeKind.Utc).AddTicks(4864),
+                            ExpiryDate = new DateTime(2026, 6, 8, 18, 57, 55, 933, DateTimeKind.Utc).AddTicks(6879),
                             FlowerId = 40,
                             PurchasePrice = 285m,
                             Quantity = 18,
@@ -1268,9 +1325,9 @@ namespace Albiflora.API.Migrations
                         new
                         {
                             Id = 41,
-                            ArrivalDate = new DateTime(2026, 6, 3, 20, 58, 3, 471, DateTimeKind.Utc).AddTicks(4866),
+                            ArrivalDate = new DateTime(2026, 6, 4, 18, 57, 55, 933, DateTimeKind.Utc).AddTicks(6902),
                             DiscountPercent = 0m,
-                            ExpiryDate = new DateTime(2026, 6, 10, 20, 58, 3, 471, DateTimeKind.Utc).AddTicks(4866),
+                            ExpiryDate = new DateTime(2026, 6, 11, 18, 57, 55, 933, DateTimeKind.Utc).AddTicks(6902),
                             FlowerId = 41,
                             PurchasePrice = 180m,
                             Quantity = 51,
@@ -1283,9 +1340,9 @@ namespace Albiflora.API.Migrations
                         new
                         {
                             Id = 42,
-                            ArrivalDate = new DateTime(2026, 6, 3, 20, 58, 3, 471, DateTimeKind.Utc).AddTicks(4868),
+                            ArrivalDate = new DateTime(2026, 6, 4, 18, 57, 55, 933, DateTimeKind.Utc).AddTicks(6904),
                             DiscountPercent = 0m,
-                            ExpiryDate = new DateTime(2026, 6, 8, 20, 58, 3, 471, DateTimeKind.Utc).AddTicks(4869),
+                            ExpiryDate = new DateTime(2026, 6, 9, 18, 57, 55, 933, DateTimeKind.Utc).AddTicks(6905),
                             FlowerId = 42,
                             PurchasePrice = 130m,
                             Quantity = 25,
@@ -1298,9 +1355,9 @@ namespace Albiflora.API.Migrations
                         new
                         {
                             Id = 43,
-                            ArrivalDate = new DateTime(2026, 6, 4, 20, 58, 3, 471, DateTimeKind.Utc).AddTicks(4870),
+                            ArrivalDate = new DateTime(2026, 6, 5, 18, 57, 55, 933, DateTimeKind.Utc).AddTicks(6907),
                             DiscountPercent = 5m,
-                            ExpiryDate = new DateTime(2026, 6, 8, 20, 58, 3, 471, DateTimeKind.Utc).AddTicks(4871),
+                            ExpiryDate = new DateTime(2026, 6, 9, 18, 57, 55, 933, DateTimeKind.Utc).AddTicks(6907),
                             FlowerId = 43,
                             PurchasePrice = 137m,
                             Quantity = 75,
@@ -1313,9 +1370,9 @@ namespace Albiflora.API.Migrations
                         new
                         {
                             Id = 44,
-                            ArrivalDate = new DateTime(2026, 6, 4, 20, 58, 3, 471, DateTimeKind.Utc).AddTicks(4872),
+                            ArrivalDate = new DateTime(2026, 6, 5, 18, 57, 55, 933, DateTimeKind.Utc).AddTicks(6909),
                             DiscountPercent = 5m,
-                            ExpiryDate = new DateTime(2026, 6, 10, 20, 58, 3, 471, DateTimeKind.Utc).AddTicks(4873),
+                            ExpiryDate = new DateTime(2026, 6, 11, 18, 57, 55, 933, DateTimeKind.Utc).AddTicks(6909),
                             FlowerId = 44,
                             PurchasePrice = 77m,
                             Quantity = 33,
@@ -1328,9 +1385,9 @@ namespace Albiflora.API.Migrations
                         new
                         {
                             Id = 45,
-                            ArrivalDate = new DateTime(2026, 6, 4, 20, 58, 3, 471, DateTimeKind.Utc).AddTicks(4875),
+                            ArrivalDate = new DateTime(2026, 6, 5, 18, 57, 55, 933, DateTimeKind.Utc).AddTicks(6911),
                             DiscountPercent = 5m,
-                            ExpiryDate = new DateTime(2026, 6, 8, 20, 58, 3, 471, DateTimeKind.Utc).AddTicks(4875),
+                            ExpiryDate = new DateTime(2026, 6, 9, 18, 57, 55, 933, DateTimeKind.Utc).AddTicks(6911),
                             FlowerId = 45,
                             PurchasePrice = 265m,
                             Quantity = 79,
@@ -1343,9 +1400,9 @@ namespace Albiflora.API.Migrations
                         new
                         {
                             Id = 46,
-                            ArrivalDate = new DateTime(2026, 6, 3, 20, 58, 3, 471, DateTimeKind.Utc).AddTicks(4877),
+                            ArrivalDate = new DateTime(2026, 6, 4, 18, 57, 55, 933, DateTimeKind.Utc).AddTicks(6914),
                             DiscountPercent = 5m,
-                            ExpiryDate = new DateTime(2026, 6, 12, 20, 58, 3, 471, DateTimeKind.Utc).AddTicks(4877),
+                            ExpiryDate = new DateTime(2026, 6, 13, 18, 57, 55, 933, DateTimeKind.Utc).AddTicks(6914),
                             FlowerId = 46,
                             PurchasePrice = 188m,
                             Quantity = 85,
@@ -1358,9 +1415,9 @@ namespace Albiflora.API.Migrations
                         new
                         {
                             Id = 47,
-                            ArrivalDate = new DateTime(2026, 6, 3, 20, 58, 3, 471, DateTimeKind.Utc).AddTicks(4879),
+                            ArrivalDate = new DateTime(2026, 6, 4, 18, 57, 55, 933, DateTimeKind.Utc).AddTicks(6916),
                             DiscountPercent = 10m,
-                            ExpiryDate = new DateTime(2026, 6, 8, 20, 58, 3, 471, DateTimeKind.Utc).AddTicks(4879),
+                            ExpiryDate = new DateTime(2026, 6, 9, 18, 57, 55, 933, DateTimeKind.Utc).AddTicks(6916),
                             FlowerId = 47,
                             PurchasePrice = 106m,
                             Quantity = 71,
@@ -1373,9 +1430,9 @@ namespace Albiflora.API.Migrations
                         new
                         {
                             Id = 48,
-                            ArrivalDate = new DateTime(2026, 6, 3, 20, 58, 3, 471, DateTimeKind.Utc).AddTicks(4881),
+                            ArrivalDate = new DateTime(2026, 6, 4, 18, 57, 55, 933, DateTimeKind.Utc).AddTicks(6918),
                             DiscountPercent = 5m,
-                            ExpiryDate = new DateTime(2026, 6, 7, 20, 58, 3, 471, DateTimeKind.Utc).AddTicks(4881),
+                            ExpiryDate = new DateTime(2026, 6, 8, 18, 57, 55, 933, DateTimeKind.Utc).AddTicks(6918),
                             FlowerId = 48,
                             PurchasePrice = 237m,
                             Quantity = 118,
@@ -1388,9 +1445,9 @@ namespace Albiflora.API.Migrations
                         new
                         {
                             Id = 49,
-                            ArrivalDate = new DateTime(2026, 6, 4, 20, 58, 3, 471, DateTimeKind.Utc).AddTicks(4883),
+                            ArrivalDate = new DateTime(2026, 6, 5, 18, 57, 55, 933, DateTimeKind.Utc).AddTicks(6920),
                             DiscountPercent = 5m,
-                            ExpiryDate = new DateTime(2026, 6, 12, 20, 58, 3, 471, DateTimeKind.Utc).AddTicks(4884),
+                            ExpiryDate = new DateTime(2026, 6, 13, 18, 57, 55, 933, DateTimeKind.Utc).AddTicks(6921),
                             FlowerId = 49,
                             PurchasePrice = 155m,
                             Quantity = 74,
@@ -1403,9 +1460,9 @@ namespace Albiflora.API.Migrations
                         new
                         {
                             Id = 50,
-                            ArrivalDate = new DateTime(2026, 6, 4, 20, 58, 3, 471, DateTimeKind.Utc).AddTicks(4886),
+                            ArrivalDate = new DateTime(2026, 6, 5, 18, 57, 55, 933, DateTimeKind.Utc).AddTicks(6923),
                             DiscountPercent = 5m,
-                            ExpiryDate = new DateTime(2026, 6, 8, 20, 58, 3, 471, DateTimeKind.Utc).AddTicks(4886),
+                            ExpiryDate = new DateTime(2026, 6, 9, 18, 57, 55, 933, DateTimeKind.Utc).AddTicks(6923),
                             FlowerId = 50,
                             PurchasePrice = 127m,
                             Quantity = 90,
@@ -1469,6 +1526,9 @@ namespace Albiflora.API.Migrations
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
 
+                    b.Property<bool>("IsAiEnabled")
+                        .HasColumnType("boolean");
+
                     b.Property<bool>("IsOwned")
                         .HasColumnType("boolean");
 
@@ -1482,6 +1542,9 @@ namespace Albiflora.API.Migrations
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("text");
+
+                    b.Property<int?>("OwnerId")
+                        .HasColumnType("integer");
 
                     b.Property<int?>("RentPaymentDate")
                         .HasColumnType("integer");
@@ -1505,6 +1568,8 @@ namespace Albiflora.API.Migrations
                     b.HasIndex("LicenseKey")
                         .IsUnique();
 
+                    b.HasIndex("OwnerId");
+
                     b.ToTable("Shops");
 
                     b.HasData(
@@ -1512,13 +1577,14 @@ namespace Albiflora.API.Migrations
                         {
                             Id = 1,
                             Address = "г. Ростов-на-Дону, ул. Большая Садовая, д. 45",
-                            CreatedAt = new DateTime(2026, 6, 4, 20, 58, 3, 471, DateTimeKind.Utc).AddTicks(4323),
+                            CreatedAt = new DateTime(2026, 6, 5, 18, 57, 55, 933, DateTimeKind.Utc).AddTicks(6243),
+                            IsAiEnabled = false,
                             IsOwned = true,
                             IsSubscriptionActive = true,
                             LicenseKey = "MAIN-ROSTOV-2026",
                             Name = "Albiflora Главный Филиал",
                             RentPrice = 0m,
-                            SubscriptionEndDate = new DateTime(2027, 6, 4, 20, 58, 3, 471, DateTimeKind.Utc).AddTicks(4324),
+                            SubscriptionEndDate = new DateTime(2027, 6, 5, 18, 57, 55, 933, DateTimeKind.Utc).AddTicks(6244),
                             TariffPlan = 2,
                             UtilityBills = 15000m
                         },
@@ -1526,14 +1592,15 @@ namespace Albiflora.API.Migrations
                         {
                             Id = 2,
                             Address = "г. Ростов-на-Дону, пр. Стачки, д. 102",
-                            CreatedAt = new DateTime(2026, 6, 4, 20, 58, 3, 471, DateTimeKind.Utc).AddTicks(4337),
+                            CreatedAt = new DateTime(2026, 6, 5, 18, 57, 55, 933, DateTimeKind.Utc).AddTicks(6259),
+                            IsAiEnabled = false,
                             IsOwned = false,
                             IsSubscriptionActive = true,
                             LicenseKey = "WEST-ROSTOV-2026",
                             Name = "Albiflora Западный",
                             RentPaymentDate = 5,
                             RentPrice = 45000m,
-                            SubscriptionEndDate = new DateTime(2026, 6, 18, 20, 58, 3, 471, DateTimeKind.Utc).AddTicks(4337),
+                            SubscriptionEndDate = new DateTime(2026, 6, 19, 18, 57, 55, 933, DateTimeKind.Utc).AddTicks(6260),
                             TariffPlan = 1,
                             UtilityBills = 8000m
                         });
@@ -1620,7 +1687,7 @@ namespace Albiflora.API.Migrations
                             IsSubscriptionActive = true,
                             PasswordHash = "AQAAAAEAACcQAAAAEFA1...",
                             Role = "admin",
-                            SubscriptionEndDate = new DateTime(2027, 6, 4, 20, 58, 3, 471, DateTimeKind.Utc).AddTicks(4390),
+                            SubscriptionEndDate = new DateTime(2027, 6, 5, 18, 57, 55, 933, DateTimeKind.Utc).AddTicks(6365),
                             TariffPlan = 1
                         },
                         new
@@ -2125,6 +2192,23 @@ namespace Albiflora.API.Migrations
                         });
                 });
 
+            modelBuilder.Entity("Albiflora.API.Entities.BouquetItem", b =>
+                {
+                    b.HasOne("Albiflora.API.Entities.Bouquet", null)
+                        .WithMany("Ingredients")
+                        .HasForeignKey("BouquetId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Albiflora.API.Entities.InventoryItem", "InventoryItem")
+                        .WithMany()
+                        .HasForeignKey("InventoryItemId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("InventoryItem");
+                });
+
             modelBuilder.Entity("Albiflora.API.Entities.Flower", b =>
                 {
                     b.HasOne("Albiflora.API.Entities.Shop", "Shop")
@@ -2164,6 +2248,16 @@ namespace Albiflora.API.Migrations
                     b.Navigation("Shop");
                 });
 
+            modelBuilder.Entity("Albiflora.API.Entities.Shop", b =>
+                {
+                    b.HasOne("Albiflora.API.Entities.User", "Owner")
+                        .WithMany("OwnedShops")
+                        .HasForeignKey("OwnerId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("Owner");
+                });
+
             modelBuilder.Entity("Albiflora.API.Entities.Transaction", b =>
                 {
                     b.HasOne("Albiflora.API.Entities.Shop", "Shop")
@@ -2179,14 +2273,25 @@ namespace Albiflora.API.Migrations
                 {
                     b.HasOne("Albiflora.API.Entities.Shop", "Shop")
                         .WithMany()
-                        .HasForeignKey("ShopId");
+                        .HasForeignKey("ShopId")
+                        .OnDelete(DeleteBehavior.Restrict);
 
                     b.Navigation("Shop");
+                });
+
+            modelBuilder.Entity("Albiflora.API.Entities.Bouquet", b =>
+                {
+                    b.Navigation("Ingredients");
                 });
 
             modelBuilder.Entity("Albiflora.API.Entities.Shop", b =>
                 {
                     b.Navigation("transactions");
+                });
+
+            modelBuilder.Entity("Albiflora.API.Entities.User", b =>
+                {
+                    b.Navigation("OwnedShops");
                 });
 #pragma warning restore 612, 618
         }
