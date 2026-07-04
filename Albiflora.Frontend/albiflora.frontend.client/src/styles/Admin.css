@@ -95,7 +95,7 @@
     border-radius: 12px;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
     height: fit-content;
-    border-top: 4px solid #ff69b4; /* Наш фирменный розовый акцент Albiflora */
+    border-top: 4px solid #ff69b4;
 }
 
 .admin-form {
@@ -301,7 +301,7 @@
 
 /* Кнопка добавления магазина в обычном состоянии */
 .btn-add-shop {
-    background-color: #339af0; /* Привычный синий цвет Albiflora */
+    background-color: #339af0;
     color: #ffffff;
     border: none;
     padding: 10px 18px;
@@ -324,14 +324,14 @@
         transform: translateY(0);
     }
 
-    /* Состояние, когда ЛИМИТ ИСЧЕРПАН (Кнопка заблокирована) */
+    /* Состояние, когда ЛИМИТ ИСЧЕРПАН */
     .btn-add-shop.disabled,
     .btn-add-shop:disabled {
-        background-color: #e9ecef; /* Серый нейтральный фон */
-        color: #adb5bd; /* Блеклый текст */
+        background-color: #e9ecef;
+        color: #adb5bd;
         border: 1px solid #dee2e6;
-        cursor: not-allowed; /* Курсор запрета */
-        transform: none !important; /* Убираем эффект прыжка при наведении */
+        cursor: not-allowed;
+        transform: none !important;
     }
 .checkbox-group {
     margin: 15px 0;

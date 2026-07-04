@@ -48,7 +48,7 @@ namespace Albiflora.API.Controllers
             return Ok(new { message = "Регистрация успешна" });
         }
 
-        // 2. ОБНОВЛЕННЫЙ МЕТОД ВХОДА (Передает данные подписки на фронтенд)
+        // 2. МЕТОД ВХОДА (Передает данные подписки на фронтенд)
         [HttpPost("login")]
         public async Task<IActionResult> Login([FromBody] LoginRequest request)
         {

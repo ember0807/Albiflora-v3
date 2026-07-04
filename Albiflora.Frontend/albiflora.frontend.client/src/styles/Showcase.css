@@ -3,8 +3,8 @@
     padding: 40px;
     background-color: #fffaff;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    flex: 1; /* Занимает всё доступное свободное пространство */
-    padding-bottom: 40px; /* Отступ перед футером */
+    flex: 1; 
+    padding-bottom: 40px; 
 }
 
 /* --- ДОБАВИЛИ: Шапка витрины и заголовок --- */
@@ -56,7 +56,7 @@
     background-color: #f8f8f8;
 }
 
-/* --- ДОБАВИЛИ: Стили для текста внутри карточки --- */
+/* ---  Стили для текста внутри карточки --- */
 .bouquet-name {
     color: #444;
     margin-bottom: 10px;
@@ -90,7 +90,7 @@
         letter-spacing: 1px; /* Твой эффектный микровзрыв текста */
     }
 
-/* --- ДОБАВИЛИ: Кнопка "Назад в управление" --- */
+/* --- Кнопка "Назад в управление" --- */
 .btn-secondary {
     background-color: #f1f2f6;
     color: #57606f;
@@ -128,7 +128,6 @@
     background-color: #f8f9fa;
     border-top: 1px solid #eee;
     width: 100%;
-    /* margin-top: auto; - это правило заставляет его всегда быть внизу, если контента мало */
     margin-top: auto;
 }
 
@@ -136,5 +135,5 @@
 .showcase-page {
     display: flex;
     flex-direction: column;
-    min-height: 100vh; /* Минимальная высота - вся высота экрана */
+    min-height: 100vh;
 }

@@ -11,7 +11,7 @@ const AiForecastPage = () => {
     // 1. Достаем данные пользователя из контекста авторизации
     const { activeShopId, user } = useAuth();
 
-    // Вычисляем флаг доступа: проверяем план и активность подписки директора
+    //  проверяем план и активность подписки директора
     const hasAiAccess = user?.tariffPlan >= 1 && user?.isSubscriptionActive;
 
     const currentShopId = activeShopId || localStorage.getItem('shopId') || 1;

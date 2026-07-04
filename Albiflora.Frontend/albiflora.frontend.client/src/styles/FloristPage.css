@@ -78,8 +78,7 @@
 }
 /* --- Стили для выпадающих списков --- */
 select.styled-select {
-    /* 1. Возвращаем стрелочку (appearance: auto) или оставляем none, но добавляем свою */
-    /* Самый простой способ, чтобы всё работало — убрать appearance: none */
+
     appearance: auto !important;
     -webkit-appearance: auto !important;
     /* 2. Принудительно задаем стили */
@@ -93,7 +92,6 @@ select.styled-select {
     width: 100% !important;
     color: #2c3e50 !important;
     font-weight: 600 !important;
-    /* Если после этого поле все равно выглядит "криво" из-за других стилей, добавим отступы */
     margin-top: 5px !important;
     margin-bottom: 5px !important;
 }

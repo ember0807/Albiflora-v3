@@ -3,7 +3,7 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    background-color: #fffcfd; /* Тот же фон, что на лендинге */
+    background-color: #fffcfd;
 }
 
 .auth-card {

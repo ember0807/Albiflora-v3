@@ -17,7 +17,7 @@ const ShowcasePage = () => {
             .catch(err => console.error("Ошибка загрузки:", err));
     }, []);
 
-    // Логика удаления (с красивым окном)
+    // Логика удаления
     const handleDelete = async (id) => {
         const result = await Swal.fire({
             title: 'Удалить букет?',

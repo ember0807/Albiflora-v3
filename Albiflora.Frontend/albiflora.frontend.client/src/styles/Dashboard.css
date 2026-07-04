@@ -165,10 +165,10 @@
     border-color: #ffa39e;
 }
 
-/* Текст рекомендации от ИИ */
+
 .ai-advice {
     font-size: 12px;
-    color: #52c41a; /* Зеленый для скидки, чтобы привлечь внимание к продаже */
+    color: #52c41a; 
     font-style: italic;
     font-weight: 500;
 }
@@ -208,54 +208,54 @@
     cursor: pointer;
 }
 
-/* --- СОВРЕМЕННЫЕ КНОПКИ ДЛЯ ALBIFLORA --- */
+
 
 /* Базовый стиль для всех кнопок управления в шапке */
 .header-controls button {
     border: none;
     padding: 10px 22px;
-    border-radius: 12px; /* Более округлые */
+    border-radius: 12px; 
     font-size: 15px;
     font-weight: 600;
     cursor: pointer;
-    transition: all 0.3s ease; /* Плавная анимация */
+    transition: all 0.3s ease; 
     display: inline-flex;
     align-items: center;
-    gap: 8px; /* Отступ между иконкой и текстом */
-    box-shadow: 0 2px 5px rgba(0,0,0,0.05); /* Легкая тень */
+    gap: 8px; 
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05); 
 }
 
-/* 📸 Витрина: Прозрачная с розовым отливом (Secondary) */
+/*  Витрина */
 .btn-secondary {
-    background-color: rgba(212, 106, 126, 0.1); /* Очень прозрачный розовый */
-    color: #d46a7e; /* Основной розовый цвет текста */
-    border: 1px solid rgba(212, 106, 126, 0.3) !important; /* Легкая рамка */
+    background-color: rgba(212, 106, 126, 0.1); 
+    color: #d46a7e;  
+    border: 1px solid rgba(212, 106, 126, 0.3) !important; 
 }
 
     .btn-secondary:hover {
-        background-color: rgba(212, 106, 126, 0.2); /* Чуть ярче при наведении */
-        transform: translateY(-1px); /* Легкое всплытие */
+        background-color: rgba(212, 106, 126, 0.2); 
+        transform: translateY(-1px); 
     }
 
-/* + Поставка: Яркая розовая (Primary) */
+/* + Поставка*/
 .btn-primary {
-    background-color: #d46a7e; /* Насыщенный розовый */
+    background-color: #d46a7e; 
     color: white;
 }
 
     .btn-primary:hover {
-        background-color: #c55a6d; /* Чуть темнее при наведении */
-        box-shadow: 0 4px 10px rgba(212, 106, 126, 0.3); /* Розовая тень */
+        background-color: #c55a6d; 
+        box-shadow: 0 4px 10px rgba(212, 106, 126, 0.3); 
         transform: translateY(-1px);
     }
 
 /*  Создать букет:  */
 .btn-bouquet {
-    background-color: rgba(212, 106, 126, 0.1); /* Очень прозрачный розовый */
-    color: #d46a7e; /* Основной розовый цвет текста */
-    border: 1px solid rgba(212, 106, 126, 0.3) !important; /* Легкая рамка */
+    background-color: rgba(212, 106, 126, 0.1); 
+    color: #d46a7e; 
+    border: 1px solid rgba(212, 106, 126, 0.3) !important; 
 
-    margin-left: 15px; /* Отступ от розовых кнопок */
+    margin-left: 15px; 
 }
 
     .btn-bouquet:hover {
